@@ -1,0 +1,33 @@
+#cardetail {
+    line-height: 30px;
+}
+
+
+.label {
+      background: #ECE9E6;
+    background: -webkit-linear-gradient(to right, #FFFFFF, #ECE9E6);
+    background: linear-gradient(to right, #FFFFFF, #ECE9E6);
+}
+
+.tag {
+    top: 40%;
+    left: 39px;
+}
+
+.heading {
+    position: relative;
+    left: 12px;
+}
+
+.nav-link {
+    background-color: #292E49; 
+    color: white;
+}
+
+.rotate-block {
+    position: relative;
+    left: -90px;
+    top: -319px;
+    display: flex;
+    transform: rotate(-42deg);
+}

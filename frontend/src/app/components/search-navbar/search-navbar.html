@@ -1,0 +1,71 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="search-bar container" id="search-navbar" role="search">
+  <div class="search-card">
+
+    <div class="search-field">
+      <label for="keyword"><i class="fas fa-search"></i>Keyword</label>
+      <input id="keyword" type="text" formControlName="keyword" placeholder="Make, model or title"
+        autocomplete="off">
+    </div>
+
+    <div class="search-field">
+      <label for="categoryId"><i class="fas fa-car"></i>Category</label>
+      <select id="categoryId" name="categoryId" formControlName="categoryId">
+        <option [ngValue]="null">Any category</option>
+        @for (sc of searchcategory; track sc.id) {
+        <option [ngValue]="sc.id">{{ sc.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="search-field">
+      <label for="cityAreaId"><i class="fas fa-map-marker-alt"></i>City</label>
+      <select id="cityAreaId" name="cityAreaId" formControlName="cityAreaId">
+        <option [ngValue]="null">Any city</option>
+        @for (sca of searchcityarea; track sca.id) {
+        <option [ngValue]="sca.id">{{ sca.name }}</option>
+        }
+      </select>
+    </div>
+
+    <button id="search-button" type="submit" class="search-btn">
+      <i class="fas fa-search"></i>
+      <span>Search</span>
+    </button>
+
+  </div>
+</form>
+
+@if (searchSubmitted) {
+@if (advertisements.length > 0) {
+<section class="results container-fluid" id="search-results">
+  <div class="results-head">
+    <h2>Search results</h2>
+    <span class="results-count">{{ advertisements.length }} {{ advertisements.length === 1 ? 'car' : 'cars' }} found</span>
+  </div>
+  <div class="row">
+    @for (advertisement of advertisements; track advertisement.id) {
+    <div class="col-md-3 col-sm-6 mb-4">
+      <app-searchresult-post
+        [advertisementId]="advertisement.id || 0"
+        [advertisementStatus]="advertisement.status?.name || ''"
+        [advertisementType]="advertisement.type?.name || ''"
+        [advertisementImage]="advertisement.image || ''"
+        [advertisementName]="advertisement.title || ''"
+        [advertisementPrice]="advertisement.price || 0"
+        [advertisementCondition]="advertisement.condition || ''"
+        [advertisementCreatedDate]="advertisement.createdDate || ''"
+        [advertisementCityAreaName]="advertisement.cityArea?.name || ''"
+        [advertisementCityName]="advertisement.cityArea?.cityName || ''"
+        [advertisementCategoryName]="advertisement.categoryName || ''"></app-searchresult-post>
+    </div>
+    }
+  </div>
+</section>
+} @else {
+<section class="results-empty">
+  <span class="empty-icon"><i class="fas fa-search"></i></span>
+  <h3>No cars match your search</h3>
+  <p>Try a different keyword or remove a filter.</p>
+</section>
+}
+}

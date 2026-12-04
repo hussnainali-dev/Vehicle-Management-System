@@ -1,0 +1,9 @@
+.btn {
+    background: #292E49;
+    color: white;
+}
+
+.btn:hover {
+    background: white;
+    color: rgb(255, 0, 0);
+}

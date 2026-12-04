@@ -1,0 +1,175 @@
+<div class="label container-fluid text-center py-3 px-2 mt-3 mb-5">
+  <h3 class="fw-medium text-dark mb-2">
+    {{ subcate?.categoryName }} – Complete Model Guide
+  </h3>
+  <p class="container px-5 small">
+    Discover the perfect combination of performance, style, and innovation with the
+    <span class="fw-medium fs-6">{{ subcate?.name }}</span>.
+    Dive into detailed specs, advanced features, and premium design everything you need in one guide.
+  </p>
+</div>
+
+
+
+@if (subcate) {
+<div class="label container card border 5em shadow-sm rounded-4 overflow-hidden
+     d-flex justify-content-between">
+  <div class="row">
+    <div class="tag col-md-4 d-flex flex-column">
+
+      <div class="mb-5 text-center pt-5 mt-5">
+        <img loading="lazy" [src]="category?.image" alt="car brand image" class="object-fit-cover w-50 rounded">
+      </div>
+
+      <div>
+        <h6 class="fw-medium text-dark mb-1">
+          {{ subcate.name }}
+        </h6>
+      </div>
+      <div>
+        <span class="text-muted mb-3 small">
+          {{ subcate.categoryName }} • Launched in {{ subcate.launchYear }}
+        </span>
+      </div>
+      <div>
+        <p class="h5 fw-medium">
+          Starting Price: <span class="text-danger label">{{ formatPakistaniCurrency(subcate.launchPrice) }} ✔</span>
+        </p>
+      </div>
+
+
+    </div>
+    <div class="col col-md-8 p-5">
+      <img loading="lazy" [src]="subcate.image" class="w-100 object-fit-cover rounded-5 img-fluid border-0" [alt]="subcate.name"
+        style="height: 350px;">
+    </div>
+  </div>
+</div>
+<div class="container-fluid my-2 py-3 px-3">
+  <h4 class="fw-medium mb-4 mt-4"><i class="bi bi-card-checklist"></i>
+    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-card-checklist"
+      viewBox="0 0 16 16">
+      <path
+        d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z" />
+      <path
+        d="M7 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0M7 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0" />
+    </svg>
+    Quick Specifications
+  </h4>
+  <div class="row g-2">
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-layer-group text-primary me-1"></i>
+        <span class="text-dark fw-medium small">Category:</span>
+        <div class="fw-medium px-4">{{ subcate.categoryName }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-car-battery text-danger me-1"></i>
+        <span class="text-dark fw-medium small">Engine Capacity:</span>
+        <div class="fw-medium px-4">{{ subcate.engineCapacity }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-gear text-info me-1"></i>
+        <span class="text-dark fw-medium small">Transmission:</span>
+        <div class="fw-medium px-4">{{ subcate.transmission }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-2 g-2">
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-gas-pump text-warning me-1"></i>
+        <span class="text-muted">Fuel Type:</span>
+        <div class="fw-medium px-4">{{ subcate.fuelType }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-users text-success me-1"></i>
+        <span class="text-muted">Seating Capacity:</span>
+        <div class="fw-medium px-4">{{ subcate.seatingCapacity }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-palette text-secondary me-1"></i>
+        <span class="text-muted">Colors:</span>
+        <div class="fw-medium px-4">{{ subcate.colorOptions }}</div>
+      </div>
+    </div>
+  </div>
+
+    <div class="row mt-2 g-2">
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-gears text-danger me-1"></i>
+        <span class="text-muted">Engine Type:</span>
+        <div class="fw-medium px-4">{{ subcate.engineType }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-car-side text-primary me-1"></i>
+        <span class="text-muted">Body Type:</span>
+        <div class="fw-medium px-4">{{ subcate.bodyType }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-road text-dark me-1"></i>
+        <span class="text-muted">Drive Type:</span>
+        <div class="fw-medium px-4">{{ subcate.driveType }}</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section class="mt-5 p-4 bg-white border shadow-sm">
+  <h4 class="fw-medium mb-3">Car Description</h4>
+  <span class="fw-normal text-dark small mb-0">
+    {{ subcate.description }}
+  </span>
+</section>
+
+<section class="container-fluid mt-5 p-4 border shadow-sm">
+  <div class="text-center p-5">
+    <img loading="lazy" [src]="category?.image" alt="car brand image" width="130px" height="130px" class="img-fluid rounded">
+    <h2 class="fw-medium mb-3">{{category?.name}} Company Overview</h2>
+     <span class="fw-normal text-dark small mb-0">
+    {{ category?.description }}
+  </span>
+  </div>
+</section>
+
+}
+@else {
+<div class="d-flex flex-column align-items-center justify-content-center py-5">
+  <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3 shadow-sm"
+    style="width: 80px; height: 80px;">
+    <i class="bi bi-folder-x text-secondary" style="font-size: 2rem;"></i>
+    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="currentColor" class="bi bi-folder-x"
+      viewBox="0 0 16 16">
+      <path
+        d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181L15.546 8H14.54l.265-2.91A1 1 0 0 0 13.81 4H2.19a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91H9v1H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zm6.339-1.577A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139q.323-.119.684-.12h5.396z" />
+      <path
+        d="M11.854 10.146a.5.5 0 0 0-.707.708L12.293 12l-1.146 1.146a.5.5 0 0 0 .707.708L13 12.707l1.146 1.147a.5.5 0 0 0 .708-.708L13.707 12l1.147-1.146a.5.5 0 0 0-.707-.708L13 11.293z" />
+    </svg>
+  </div>
+  <h5 class="fw-medium text-dark">No Car Model Details Found</h5>
+  <p class="text-muted">This subcategory doesn’t have any Car Model details yet.</p>
+</div>
+}

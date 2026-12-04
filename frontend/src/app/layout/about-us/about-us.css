@@ -1,0 +1,19 @@
+.paragraph {
+    line-height: 35px;
+}
+
+.label {
+    background: #ECE9E6;
+    background: -webkit-linear-gradient(to right, #FFFFFF, #ECE9E6);
+    background: linear-gradient(to right, #FFFFFF, #ECE9E6);
+
+}
+
+.main {
+    font-family: monospace;
+}
+
+.heading {
+    background: #292E49;
+color: white;
+}

@@ -1,0 +1,35 @@
+#images {
+    width: 270px;
+    height: 190px;
+}
+
+.label {
+    color: #292E49;
+    background: #ECE9E6;
+    background: -webkit-linear-gradient(to right, #FFFFFF, #ECE9E6);
+    background: linear-gradient(to right, #FFFFFF, #ECE9E6);
+}
+
+.title {
+    background-color: #292E49;
+}
+
+.delete {
+    background-color: #292E49;
+    color: white;
+}
+
+.delete:hover {
+    background-color: white;
+    color: rgb(226, 22, 22);
+}
+
+.edit {
+    background-color: #292E49;
+    color: white;
+}
+
+.edit:hover {
+    background-color: white;
+    color: #292E49;
+}

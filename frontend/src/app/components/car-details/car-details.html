@@ -1,0 +1,381 @@
+<img loading="lazy" src="images/CarDetails.png" height="350px" class="object-fit-cover w-100" alt="">
+
+@if (postdetail != null) {
+
+<div class="label container-fluid text-center my-4 py-5">
+  <h4 class="fw-medium text-dark">
+    {{ postdetail.title }} – Complete Car Guide
+  </h4>
+  <span class="text-dark fw-light fs-6">
+    Experience the power, comfort, and innovation of the <span class="text-dark fw-medium">{{ postdetail.title }}</span>.
+    Explore specifications, features, and details all in one place.
+  </span>
+</div>
+
+  <div class="rotate-block">
+       <span class="fs-6 bg-danger badge fw-medium">
+          {{postdetail.status?.name}} - {{postdetail.type?.name}}
+        </span>
+  </div>
+
+<div class="label container p-3 rounded-4 border 5em mt-5"> 
+ 
+  <div class="row g-5">
+    <div class="col-md-4 p-3 ">
+      <div class="tag position-relative">
+        <div>
+          <h6 class="fw-medium text-dark mb-1">
+            • Ad Title • {{ postdetail.title }}
+          </h6>
+        </div>
+        <div>
+          <span class="text-muted mb-3 small">
+            • Manufacturer • {{ postdetail.subCategory?.categoryName }}
+          </span>
+        </div>
+        <div>
+          <span class="text-muted mb-3 small">
+            • Variant • {{ postdetail.variant }}
+          </span>
+        </div>
+        <div>
+          <p class="h5 fw-medium">
+            Seller Demand. <span class="text-danger label">{{ formatPakistaniCurrency(postdetail.price) }} ✔</span>
+          </p>
+        </div>
+        <div class="text-end px-5">
+          <span class="badge bg-primary fw-normal" style="font-size: 13px;">Negotiable. {{ postdetail.isNegotiable
+            }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8 p-3">
+      <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+        <img loading="lazy" [src]="postdetail.image" alt="{{ postdetail.name }}" class="w-100 object-fit-cover"
+          style="height: 380px;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-5">
+  <div class="heading">
+    <h4 class="fw-medium mb-4 mt-2"><i class="bi bi-card-checklist"></i>
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-card-checklist"
+        viewBox="0 0 16 16">
+        <path
+          d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z" />
+        <path
+          d="M7 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0M7 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0" />
+      </svg>
+      Client Car Specifications
+    </h4>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="container-fluid py-2">
+        <div class="row">
+          <div class="col mb-2">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <div class="p-3 border 5em rounded shadow-sm">
+                  <i class="fa-solid fa-calendar text-primary me-1"></i>
+                  <span>Year</span>
+                  <div class="fw-medium px-4">{{ postdetail.year }}</div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border 5em rounded shadow-sm">
+                  <i class="fa-solid fa-tachometer-alt text-success me-1"></i>
+                  <span>Mileage</span>
+                  <div class="fw-medium px-4">{{ postdetail.mileage }} km</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col mb-2">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <div class="p-3 border 5em rounded shadow-sm">
+                  <i class="fa-solid fa-gas-pump text-warning me-1"></i>
+                  <span>Fuel</span>
+                  <div class="fw-medium px-4">{{ postdetail.fuelType }}</div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border 5em rounded shadow-sm">
+                  <i class="fa-solid fa-cogs text-info me-1"></i>
+                  <span>Transmission</span>
+                  <div class="fw-medium px-4">{{ postdetail.transmission }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="row">
+          <div class="col">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <div class="p-3 border 5em rounded shadow-sm">
+                  <i class="fa-solid fa-gears text-danger me-1"></i>
+                  <span>Engine</span>
+                  <div class="fw-medium px-4">{{ postdetail.engineCapacity }}</div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border 5em rounded shadow-sm">
+                  <i class="fa-solid fa-car-side text-secondary me-1"></i>
+                  <span>Body Type</span>
+                  <div class="fw-medium px-4">{{ postdetail.bodyType }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mt-5">
+        <div class="row g-1">
+          <div class="col-md-2">
+              <img [src]="postdetail.postedBy?.image" class="object-fit-cover img-fluid rounded-4" width="90px" height="90px"
+                alt="User Image">
+          </div>
+          <div class="col-md-10">
+            <h5 class="fw-medium mb-2">Client Car Description</h5>
+            <p class="text-dark fw-normal small">{{ postdetail.description }}</p>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+    <div class="col-md-4">
+      <section class="mt-2 p-4 border 5em rounded-3 shadow-sm">
+        <div class="text-center mb-4">
+          <h5 class="fw-medium ">Additional Details</h5>
+        </div>
+        <ul class="list-unstyled">
+          <div class="d-flex justify-content-between mb-2">
+            <li><i class="fa-solid fa-city text-primary me-2"></i> Registration City.</li>
+            <li> {{ postdetail.registrationCity }}</li>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <li><i class="fa-solid fa-id-card text-success me-2"></i> Number Plate.</li>
+            <li> {{ postdetail.numberPlate }}</li>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <li><i class="fa-solid fa-brush text-warning me-2"></i> Exterior Color.</li>
+            <li> {{ postdetail.exteriorColor }}</li>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <li><i class="fa-solid fa-check-circle text-success me-2"></i> Condition.</li>
+            <li> {{ postdetail.condition }}</li>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <li><i class="fa-solid fa-certificate text-danger me-2"></i> Registered.</li>
+            <li> {{ postdetail.isRegistered ? 'Yes' : 'No' }}</li>
+          </div>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+
+<div class="container my-5 px-4">
+
+  <ul class="nav nav-tabs mb-4 d-flex gap-2 fw-medium" id="carTabs" role="tablist">
+    <li class="nav-item">
+      <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#adDetails" type="button">Seller Ad</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#specs" type="button">Generic Specs</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#modelInfo" type="button">Company Model Overview</button>
+    </li>
+  </ul>
+
+
+  <div class="tab-content">
+
+      <div class="tab-pane fade show active" id="adDetails">
+           <div class="row">
+        <div class="col-md-7">
+          <h4 class="fw-medium text-danger">Price. {{ formatPakistaniCurrency(postdetail.price)}}</h4>
+          <p class="text-primary fw-medium">Negotiable: {{ postdetail.isNegotiable ? 'Yes' : 'No' }}</p>
+          <p><i class="fa-solid fa-location-dot text-primary"></i> {{ postdetail.cityArea.name }}, {{ postdetail.cityArea.cityName }}</p>
+          <p><i class="fa-solid fa-phone text-success me-2"></i>{{ postdetail.contactNumber }}</p>
+          <p><i class="fa-solid fa-user text-info me-2"></i>Seller: {{ postdetail.postedBy?.name }}</p>
+        </div>
+        <div class="col-md-5 text-center">
+          <img loading="lazy" [src]="postdetail.postedBy?.image" class="rounded-circle border shadow-sm" width="120" height="120">
+          <p class="small text-muted mt-1">Ad Posted: {{ postdetail.createdDate | date }}</p>
+          <div class="d-flex justify-content-center align-items-center gap-2">
+            <p class="mb-2 small"><i class="fa-solid fa-calendar-day me-2 text-success"></i>Ad Start Date. {{ postdetail.startsOn | date }}</p>
+            <p class="mb-2 small"><i class="fa-solid fa-calendar-xmark text-danger me-2"></i>Ad End Date. {{ postdetail.endsOn | date }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="tab-pane fade" id="specs">
+           <div class="row g-2">
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-layer-group text-primary me-1"></i>
+        <span class="text-dark fw-medium small">Category:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.categoryName }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-car-battery text-danger me-1"></i>
+        <span class="text-dark fw-medium small">Engine Capacity:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.engineCapacity }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-gear text-info me-1"></i>
+        <span class="text-dark fw-medium small">Transmission:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.transmission }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-2 g-2">
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-gas-pump text-warning me-1"></i>
+        <span class="text-muted">Fuel Type:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.fuelType }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-users text-success me-1"></i>
+        <span class="text-muted">Seating Capacity:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.seatingCapacity }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-palette text-secondary me-1"></i>
+        <span class="text-muted">Colors:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.colorOptions }}</div>
+      </div>
+    </div>
+  </div>
+
+    <div class="row mt-2 g-2">
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-gears text-danger me-1"></i>
+        <span class="text-muted">Engine Type:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.engineType }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-car-side text-primary me-1"></i>
+        <span class="text-muted">Body Type:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.bodyType }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-3 rounded shadow-sm border 5em">
+        <i class="fa-solid fa-road text-dark me-1"></i>
+        <span class="text-muted">Drive Type:</span>
+        <div class="fw-medium px-4">{{ postdetail.subCategory?.driveType }}</div>
+      </div>
+    </div>
+  </div>
+    </div>
+
+  
+    <div class="tab-pane fade" id="modelInfo">
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <img [src]="postdetail.subCategory?.image" class="img-fluid rounded-4 mb-3 border 5em shadow-sm" width="200">
+          <h5 class="fw-medium">{{ postdetail.subCategory?.name }}</h5>
+          <p class="text-dark small">
+            {{ postdetail.subCategory?.categoryName }} • Launched in {{ postdetail.subCategory?.launchYear }}
+          </p>
+          <p class="fw-medium">Starting Price: <span class="label text-danger fs-5">{{ formatPakistaniCurrency(postdetail.subCategory?.launchPrice || 0)}}✔</span></p>
+        </div>
+        <div class="col-md-8">
+          <h5 class="fw-medium">Quick Specifications</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="p-3 border 5em rounded shadow-sm fw-medium">Engine Capacity: <span class="fw-normal">{{ postdetail.subCategory?.engineCapacity }}</span></div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 border 5em rounded shadow-sm fw-medium">Transmission: <span class="fw-normal">{{ postdetail.subCategory?.transmission }}</span></div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 border 5em rounded shadow-sm fw-medium">Fuel Type: <span class="fw-normal">{{ postdetail.subCategory?.fuelType }}</span></div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 border 5em rounded shadow-sm fw-medium">Seating Capacity: <span class="fw-normal">{{ postdetail.subCategory?.seatingCapacity }}</span></div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <h6 class="fw-medium">Description</h6>
+            <p class="small text-dark">{{ postdetail.subCategory?.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+}@else {
+    
+<div class="d-flex flex-column align-items-center justify-content-center py-5">
+     <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3 shadow-sm"
+          style="width: 80px; height: 80px;">
+          <i class="bi bi-folder-x text-secondary" style="font-size: 2rem;"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="currentColor" class="bi bi-folder-x"
+               viewBox="0 0 16 16">
+               <path
+                    d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181L15.546 8H14.54l.265-2.91A1 1 0 0 0 13.81 4H2.19a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91H9v1H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zm6.339-1.577A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139q.323-.119.684-.12h5.396z" />
+               <path
+                    d="M11.854 10.146a.5.5 0 0 0-.707.708L12.293 12l-1.146 1.146a.5.5 0 0 0 .707.708L13 12.707l1.146 1.147a.5.5 0 0 0 .708-.708L13.707 12l1.147-1.146a.5.5 0 0 0-.707-.708L13 11.293z" />
+          </svg>
+     </div>
+     <h5 class="fw-medium text-dark">No Car Model Details Found</h5>
+     <p class="text-muted">This Advertisement doesn’t have any Car Model Details yet.</p>
+</div>
+} 
+
+
+
+<!-- 
+        <p class="mb-2"><i class="fa-solid fa-map-marker-alt text-warning me-2"></i> Location: {{
+          postdetail.cityArea.name }}, {{ postdetail.cityArea.cityName }}</p>
+        <p class="mb-2"><i class="fa-solid fa-eye text-secondary me-2"></i> Views: {{ postdetail.hits }}</p>
+} -->
+

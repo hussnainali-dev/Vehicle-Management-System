@@ -1,0 +1,97 @@
+<main class="login-page">
+    <div class="login-shell">
+
+        <aside class="login-aside">
+            <a class="aside-brand" routerLink="/">
+                <span class="aside-mark"><i class="fas fa-car"></i></span>
+                <span class="aside-name">Pak<span>Classified</span></span>
+            </a>
+
+            <div class="aside-body">
+                <h2>Pakistan’s trusted car marketplace</h2>
+                <p>Post your ads, discover great car deals and connect with genuine buyers and sellers nationwide.</p>
+
+                <ul class="aside-points">
+                    <li><i class="fas fa-bullhorn"></i>Post your car ad in minutes</li>
+                    <li><i class="fas fa-tags"></i>Find the right car at the right price</li>
+                    <li><i class="fas fa-handshake"></i>Deal directly with trusted people</li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="login-panel">
+            <div class="panel-head">
+                <h1>Sign in</h1>
+                <p>Continue your car buying and selling journey.</p>
+            </div>
+
+            <form [formGroup]="LoginForm" (ngSubmit)="LoginSubmit()" novalidate>
+
+                @if (LoginForm.errors?.['invalidCredentials']) {
+                <div class="alert alert-danger d-flex align-items-center gap-2 py-2" role="alert">
+                    <i class="fas fa-circle-exclamation"></i>
+                    <span>Incorrect email or password.</span>
+                </div>
+                }
+
+                <div class="form-floating mb-3">
+                    <input type="email" id="email_login" class="form-control" formControlName="email"
+                        placeholder="Email" autocomplete="email"
+                        [class.is-invalid]="email_login?.invalid && (email_login?.dirty || email_login?.touched)">
+                    <label for="email_login">Email</label>
+                    <div class="invalid-feedback">
+                        @if (email_login?.hasError('required')) {
+                        Enter your email address.
+                        } @else if (email_login?.hasError('maxlength')) {
+                        Email can have at most 50 characters.
+                        } @else {
+                        Enter a valid email address.
+                        }
+                    </div>
+                </div>
+
+                <div class="input-group has-validation mb-2">
+                    <div class="form-floating">
+                        <input [type]="showPassword ? 'text' : 'password'" class="form-control" id="password_login"
+                            formControlName="password" placeholder="Password" autocomplete="current-password"
+                            [class.is-invalid]="password_login?.invalid && (password_login?.dirty || password_login?.touched)">
+                        <label for="password_login">Password</label>
+                    </div>
+                    <button type="button" class="btn eye-btn" (click)="togglePasswordVisibility()"
+                        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                        [attr.aria-pressed]="showPassword">
+                        <i [class]="showPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+                    </button>
+                    <div class="invalid-feedback">
+                        @if (password_login?.hasError('required')) {
+                        Enter your password.
+                        } @else if (password_login?.hasError('minlength')) {
+                        Password must have at least 8 characters.
+                        } @else {
+                        Use an uppercase letter, a lowercase letter, a number and a special character.
+                        }
+                    </div>
+                </div>
+
+                <button type="submit" class="btn login-btn w-100 mt-3">Sign in</button>
+            </form>
+
+            <div class="divider"><span>or continue with</span></div>
+
+            <div class="social-row">
+                <button type="button" class="btn social-btn"><i class="bi bi-google"></i>Google</button>
+                <button type="button" class="btn social-btn"><i class="bi bi-facebook"></i>Facebook</button>
+            </div>
+
+            <p class="signup-line">
+                Don’t have an account?
+                <a [routerLink]="['/PakClassified/Signup/form']">Create one</a>
+            </p>
+
+            <button type="button" class="btn home-btn" (click)="goHome()">
+                <i class="fas fa-arrow-left"></i>Back to home
+            </button>
+        </section>
+
+    </div>
+</main>

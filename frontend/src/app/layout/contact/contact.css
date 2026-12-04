@@ -1,0 +1,59 @@
+.label {
+   background: #ECE9E6;
+   background: -webkit-linear-gradient(to right, #FFFFFF, #ECE9E6);
+   background: linear-gradient(to right, #FFFFFF, #ECE9E6);
+}
+
+.info {
+   background: #31375a;
+   color: white;
+   box-shadow: 1px 1px 1px 3px #292E49;
+}
+
+.icon-box {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+.contact-wrapper {
+   align-items: flex-start;
+}
+
+#map {
+   display: block;
+   width: 100%;
+   height: 600px;
+}
+
+.message-box {
+   height: 220px;
+   resize: vertical;
+}
+
+.btn {
+   background-color: white;
+   color: #292E49;
+}
+
+.btn:hover {
+   background-color: #292E49;
+   color: white;
+}
+
+@media screen and (max-width: 992px) {
+   .nav {
+      flex-direction: column;
+   }
+   .nav-justified .nav-item {
+      flex-basis: auto;
+      width: 100%;
+   }
+}
+
+@media screen and (min-width: 360px) and (max-width: 600px) {
+   #map {
+      width: 100%;
+      height: 225px;
+   }
+}

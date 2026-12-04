@@ -1,0 +1,103 @@
+<section
+  class="hero-carousel"
+  tabindex="0"
+  aria-roledescription="carousel"
+  aria-label="PakClassified highlights"
+  [style.--autoplay]="autoplayMs + 'ms'"
+  (keydown.arrowright)="next()"
+  (keydown.arrowleft)="prev()"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)"
+>
+  <!-- Slides -->
+  @for (slide of slides; track $index) {
+  <article
+    class="slide"
+    role="group"
+    aria-roledescription="slide"
+    [attr.aria-label]="($index + 1) + ' of ' + slides.length"
+    [class.active]="$index === current"
+    [attr.inert]="$index === current ? null : ''"
+  >
+    <video
+      #slideVideo
+      class="slide-video"
+      [src]="slide.video"
+      muted
+      loop
+      playsinline
+      disablePictureInPicture
+      [attr.preload]="$first ? 'auto' : 'metadata'"
+    ></video>
+
+    <div class="hero-caption">
+      <h1 class="main-heading reveal">{{ slide.heading }}</h1>
+      <h1 class="accent-heading reveal">{{ slide.accent }}</h1>
+      <h5 class="subtitle reveal">{{ slide.subtitle }}</h5>
+
+      <div class="hero-cta reveal">
+        <a class="btn-hero primary" [routerLink]="browseLink">
+          Browse Cars
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a class="btn-hero ghost" [routerLink]="sellLink">Sell Your Car</a>
+      </div>
+    </div>
+  </article>
+  }
+
+  <!-- Arrows -->
+  <button
+    class="nav-btn prev"
+    type="button"
+    aria-label="Previous slide"
+    (click)="prev()"
+  >
+    <span class="control-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+    </span>
+  </button>
+
+  <button
+    class="nav-btn next"
+    type="button"
+    aria-label="Next slide"
+    (click)="next()"
+  >
+    <span class="control-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Progress indicators + counter -->
+  <div class="hero-footer">
+    <div class="indicators">
+      @for (slide of slides; track $index) {
+      <button
+        type="button"
+        class="indicator"
+        [class.active]="$index === current"
+        [attr.aria-label]="'Go to slide ' + ($index + 1)"
+        [attr.aria-current]="$index === current ? 'true' : null"
+        (click)="goTo($index)"
+      >
+        <span class="track">
+          <span class="fill" (animationend)="onProgressEnd()"></span>
+        </span>
+      </button>
+      }
+    </div>
+
+    <div class="counter" aria-hidden="true">
+      <span class="num">{{ pad(current + 1) }}</span>
+      <span class="sep"></span>
+      <span>{{ pad(slides.length) }}</span>
+    </div>
+  </div>
+</section>

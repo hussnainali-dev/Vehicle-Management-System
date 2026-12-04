@@ -1,0 +1,36 @@
+.label {
+    color: #292E49;
+    background: #ECE9E6;
+    background: -webkit-linear-gradient(to right, #FFFFFF, #ECE9E6);
+    background: linear-gradient(to right, #FFFFFF, #ECE9E6);
+}
+
+.addcategaory {
+  background: #292E49;
+  color: white;
+}
+
+.addcategaory:hover {
+  background: white;
+  color: rgb(255, 0, 0);
+}
+
+.addsubcategaory {
+  background: #292E49;
+  color: white;
+}
+
+.addsubcategaory:hover {
+  background: white;
+  color: rgb(255, 0, 0);
+}
+
+.learnmore {
+  background: #292E49;
+  color: white;
+}
+
+.learnmore:hover {
+  background: white;
+  color: rgb(255, 0, 0);
+}

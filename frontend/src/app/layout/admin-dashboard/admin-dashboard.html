@@ -1,0 +1,628 @@
+<div class="label container-fluid d-flex justify-content-center py-3 mt-4 rounded">
+    <h5 class="fw-medium">
+        <span class="text-danger px-1">Admin Panel</span> — Manage System Settings
+    </h5>
+</div>
+
+<div class="container-fluid text-center py-3">
+    <h3 class="fw-medium">
+        Welcome to the <span class="text-danger">PakClassified Admin Dashboard</span>
+    </h3>
+    <p class="text-muted">
+        Here you can monitor activities, approve listings, and manage your marketplace with full control.
+    </p>
+</div>
+
+
+<div class="container py-3 text-center">
+    <span class="text-danger">PakClassified</span> Admin Panel is the backbone of our platform, designed exclusively for
+    administrators to manage and oversee the entire <span class="text-danger">marketplace</span>. From monitoring user
+    activity and verifying car listings to <span class="text-danger">handling security</span>, roles, and permissions,
+    this panel ensures smooth and transparent operations across the system.
+    Our Purpose
+    We aim to empower administrators with advanced tools to maintain trust, enhance security, and deliver the best user
+    experience. Through this panel, admins can:
+    Approve or reject vehicle listings for <span class="text-danger">quality assurance</span>.
+    Manage users, roles, and permissions effectively.
+    Monitor system performance and ensure compliance with <span>platform policies</span>.
+    Resolve disputes and safeguard a secure marketplace environment.
+    The Admin Panel is more than just a control center — it is the heart of <span class="text-danger">PakClassified’s
+        commitment</span> to reliability, transparency, and seamless <span>digital transactions</span>.
+</div>
+
+<section class="container my-4">
+    <h3 class="fw-medium">Review vehicle listings</h3>
+    <p class="text-muted">Approve listings to make them visible publicly, or reject listings that need changes.</p>
+    @if (vehicles.length > 0) {
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Seller</th>
+                    <th>City</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Review</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (vehicle of vehicles; track vehicle.id) {
+                <tr>
+                    <td>{{ vehicle.title }} ({{ vehicle.year }})</td>
+                    <td>{{ vehicle.postedBy?.name }}</td>
+                    <td>{{ vehicle.cityArea.name }}</td>
+                    <td>{{ vehicle.price | currency:'PKR':'symbol':'1.0-0' }}</td>
+                    <td>{{ vehicle.status?.name }}</td>
+                    <td>
+                        @if (vehicle.status?.name === 'pending') {
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-success btn-sm"
+                                (click)="moderateVehicle(vehicle, 'approved')">Approve</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm"
+                                (click)="moderateVehicle(vehicle, 'rejected')">Reject</button>
+                        </div>
+                        }
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    } @else {
+    <p class="text-muted">No vehicle listings are available for review.</p>
+    }
+</section>
+
+<div class="label container py-3 my-5 rounded-3">
+    <div class="row">
+        <div class="col-md-6 px-5 py-3">
+
+            <h3 class="fw-medium">Add a New Car Brand</h3>
+            <p class="text-muted">Fill in the details below to add a new brand to the system.</p>
+
+
+            <form [formGroup]="CateForm" (ngSubmit)="CateSubmit()">
+
+                @if(CateForm.errors?.['invalidcategoryform']) {
+                <div class="alert alert-danger">Invalid Form. Please Try Again!</div>
+                }
+
+                <div class="form-floating pb-2">
+                    <input type="text" class="form-control text-secondary" id="name_cate" formControlName="name"
+                        placeholder="Enter name" required>
+                    <label for="name_cate" class="text-dark">Name</label>
+                    <div class="text-end text-muted small">Manufacturer → (e.g., Toyota, Honda, BMW)</div>
+                    @if (name_cate?.invalid && name_cate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (name_cate?.hasError('required')) {
+                        <div>Name is required.🤔</div>
+                        }
+                        @if (name_cate?.hasError('name')) {
+                        <div>Invalid name format.❗</div>
+                        }
+                        @if (name_cate?.hasError('maxlength')) {
+                        <div>Maximum length allowed 50 characters.❌</div>
+                        }
+                        @if (name_cate?.hasError('pattern')) {
+                        <div>Name should not special characters.❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(CateForm.errors?.['invalidcategoryform']) {
+                <div class="text-danger">Invalid Car Brand Name!</div>
+                }
+
+                <div class="form-floating pb-2">
+                    <textarea type="textarea" class="form-control text-secondary h-100" rows="10" id="description_cate"
+                        formControlName="description" placeholder=" "></textarea>
+                    <label for="description_cate" class="text-dark">Company Overview</label>
+                    <div class="text-end text-muted small">(e.g., Toyota, Honda, BMW)</div>
+                    @if (description_cate?.invalid && description_cate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (description_cate?.hasError('required')) {
+                        <div>Company Overview is required.🤔</div>
+                        }
+                        @if (description_cate?.hasError('description')) {
+                        <div>Invalid Company Overview format.❗</div>
+                        }
+                        @if (description_cate?.hasError('maxlength')) {
+                        <div>Maximum length allowed is 950 characters.❌</div>
+                        }
+                        @if (description_cate?.hasError('pattern')) {
+                        <div>Company Overview should not contain special characters.❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(CateForm.errors?.['invalidcategoryform']) {
+                <div class="text-danger">Invalid Car Brand description!</div>
+                }
+
+                <div class="form-floating pb-2">
+                    <input type="file" (change)="onFileSelectedCategory($event)"
+                        class="form-control text-secondary" id="image_cate" placeholder="Upload your Image">
+                    <label for="image_cate" class="text-dark">Image</label>
+                    @if (image_cate?.invalid && image_cate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (image_cate?.hasError('required')) {
+                        <div>image is required.🤔</div>
+                        }
+                        @if (image_cate?.hasError('image')) {
+                        <div>Invalid Image format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+                @if(CateForm.errors?.['invalidcategoryform']) {
+                <div class="text-danger">Invalid Car Brand image!</div>
+                }
+
+                <div class="py-3">
+                    <button type="submit" class="addcategaory btn rounded-pill border fw-medium w-100">Add</button>
+                </div>
+            </form>
+
+        </div>
+
+
+
+        <div class="col-md-6 py-3 px-5">
+
+            <h3 class="fw-medium">Add a New Car Model</h3>
+            <p class="text-muted">
+                Select a brand and provide the details to add a new car model (e.g., HondaCivic → ToyotaCorolla,
+                Fortuner) to the
+                system.
+            </p>
+
+
+            <form [formGroup]="SubCateForm" (ngSubmit)="SubCateSubmit()">
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="alert alert-danger">Invalid Form. Please Try Again!</div>
+                }
+
+                <div class="form-floating pb-2">
+                    <input type="text" class="form-control text-secondary" id="name_subcate" formControlName="name"
+                        placeholder="Enter name" required>
+                    <label for="name_subcate" class="text-dark">Name</label>
+                    <div class="text-end text-muted small">Car Model Name → (e.g., Corolla Xli, Honda Civic, BMW i4)
+                    </div>
+                    @if (name_subcate?.invalid && name_subcate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (name_subcate?.hasError('required')) {
+                        <div>Name is required.🤔</div>
+                        }
+                        @if (name_subcate?.hasError('name')) {
+                        <div>Invalid name format.❗</div>
+                        }
+                        @if (name_subcate?.hasError('maxlength')) {
+                        <div>Maximum length allowed 25 characters.❌</div>
+                        }
+                        @if (name_subcate?.hasError('pattern')) {
+                        <div>Name should not contain numbers or special characters.❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Car Model Name!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <textarea type="text" class="form-control text-secondary h-100" id="description_subcate"
+                        formControlName="description" rows="7" placeholder=" " required></textarea>
+                    <label for="description_subcate" class="text-dark">Car Model Description</label>
+                    @if (description_subcate?.invalid && description_subcate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (description_subcate?.hasError('required')) {
+                        <div>Car Model Description is required.🤔</div>
+                        }
+                        @if (description_subcate?.hasError('description')) {
+                        <div>Invalid Car Model description format.❗</div>
+                        }
+                        @if (description_subcate?.hasError('maxlength')) {
+                        <div>Maximum length allowed is 750 characters.❌</div>
+                        }
+                        @if (description_subcate?.hasError('pattern')) {
+                        <div>Car Model description should not contain special characters.❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Car Model Description!</div>
+                }
+
+
+
+                <div class="form-floating pb-2">
+                    <select class="form-select text-dark" id="categoryId_subcate" formControlName="categoryId">
+                        <option [ngValue]="null">Select Car Brand</option>
+
+                        @for(cs of categories;track cs.id){
+                        <option [ngValue]="cs.id">{{ cs.name }}</option>
+                        }
+
+                    </select>
+                    <label for="categoryId_subcate" class="text-dark">Car Brand Name</label>
+                    <div class="text-end text-muted small">Manufacturer → (e.g., Toyota, Honda, BMW)</div>
+                    @if (categoryId_subcate?.invalid && categoryId_subcate?.dirty && categoryId_subcate?.touched) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (categoryId_subcate?.hasError('required')) {
+                        <div>car brand name is required.🤔</div>
+                        }
+                        @if (categoryId_subcate?.hasError('categoryId')) {
+                        <div>Invalid car brand name format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Car Brand Name!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <input type="number" class="form-control text-secondary" id="launchYear_subcate"
+                        formControlName="launchYear" placeholder="" required>
+                    <label for="launchYear_subcate" class="text-dark">Launch Year</label>
+                    <div class="text-end text-muted small">(Manufacturing Year, e.g., 2023)</div>
+                    @if (launchYear_subcate?.invalid && launchYear_subcate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (launchYear_subcate?.hasError('required')) {
+                        <div>Year is required.🤔</div>
+                        }
+                        @if (launchYear_subcate?.hasError('launchYear')) {
+                        <div>Invalid Year format.❗</div>
+                        }
+                        @if (launchYear_subcate?.hasError('maxlength')) {
+                        <div>Maximum length allowed 4 characters.❌</div>
+                        }
+                        @if (launchYear_subcate?.hasError('pattern')) {
+                        <div>Please enter a valid year between 1900 and 2099.❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Year!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <input type="number" class="form-control text-secondary" id="launchPrice_subcate"
+                        formControlName="launchPrice" placeholder="" required>
+                    <label for="launchPrice_subcate" class="text-dark">Launch Price</label>
+                    <div class="text-end text-muted small">(e.g., min–max)</div>
+                    @if (launchPrice_subcate?.invalid && launchPrice_subcate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (launchPrice_subcate?.hasError('required')) {
+                        <div>Price is required.🤔</div>
+                        }
+                        @if (launchPrice_subcate?.hasError('launchPrice')) {
+                        <div>Invalid Price format.❗</div>
+                        }
+                        @if (launchPrice_subcate?.hasError('maxlength')) {
+                        <div>Maximum length allowed 8 characters.❌</div>
+                        }
+                        @if (launchPrice_subcate?.hasError('pattern')) {
+                        <div>Year should not contain special characters.❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Price!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <input type="text" class="form-control text-secondary" id="engineCapacity_subcate"
+                        formControlName="engineCapacity" placeholder="" required>
+                    <label for="engineCapacity_subcate" class="text-dark">Engine Capacity</label>
+                    <div class="text-end text-muted small">(e.g. 1500cc, 2L, 800, etc.)</div>
+                    @if (engineCapacity_subcate?.invalid && engineCapacity_subcate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (engineCapacity_subcate?.hasError('required')) {
+                        <div>engine capacity is required.🤔</div>
+                        }
+                        @if (engineCapacity_subcate?.hasError('engineCapacity')) {
+                        <div>Invalid engine capacity format.❗</div>
+                        }
+                        @if (engineCapacity_subcate?.hasError('minlength')) {
+                        <div>Minimum length allowed 2 characters.❌</div>
+                        }
+                        @if (engineCapacity_subcate?.hasError('maxlength')) {
+                        <div>Maximum length allowed 6 characters.❌</div>
+                        }
+                        @if (engineCapacity_subcate?.hasError('pattern')) {
+                        <div>Please enter a valid engine capacity (e.g., 1500cc, 2L, 800)❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Engine Capacity!</div>
+                }
+
+
+
+                <div class="form-floating pb-2">
+                    <select class="form-select text-dark" id="engineType_subcate" formControlName="engineType">
+                        <option value="0" disabled>Select Engine Type</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="Electric">Electric</option>
+                    </select>
+                    <label for="engineType_subcate" class="text-dark">Engine Type</label>
+                    <div class="text-end text-muted small">(Petrol, Diesel, Hybrid, Electric)</div>
+                    @if (engineType_subcate?.invalid && engineType_subcate?.dirty && engineType_subcate?.touched) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (engineType_subcate?.hasError('required')) {
+                        <div>engine type is required.🤔</div>
+                        }
+                        @if (engineType_subcate?.hasError('engineType')) {
+                        <div>Invalid Engine Type format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Engine Type!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <select class="form-select text-dark" id="transmission_subcate" formControlName="transmission">
+                        <option value="0" disabled>Select Transmission</option>
+                        <option value="Automatic">Automatic</option>
+                        <option value="Normal Manual (Stick Shift)">Normal Manual (Stick Shift)</option>
+                        <option value="Automated Manual (AMT)">Automated Manual (AMT)</option>
+                        <option value="Automatic (Torque Converter)">Automatic (Torque Converter)</option>
+                        <option value="CVT (Continuously Variable Transmission)">CVT (Continuously Variable Transmission)</option>
+                        <option value="Dual-Clutch Transmission (DCT / DSG)">Dual-Clutch Transmission (DCT / DSG)</option>
+                    </select>
+                    <label for="transmission_subcate" class="text-dark">Transmission Type</label>
+                    <div class="text-end text-muted small">(Manual, Automatic, CVT, etc.)</div>
+                    @if (transmission_subcate?.invalid && transmission_subcate?.dirty && transmission_subcate?.touched)
+                    {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (transmission_subcate?.hasError('required')) {
+                        <div>transmission is required.🤔</div>
+                        }
+                        @if (transmission_subcate?.hasError('transmission')) {
+                        <div>Invalid transmission format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Transmission!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <select class="form-select text-dark" id="bodyType_subcate" formControlName="bodyType">
+                        <option value="0" disabled>Select Body Type</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Hatchback">Hatchback</option>
+                        <option value="Coupe">Coupe</option>
+                        <option value="Truck">Truck</option>
+                        <option value="Convertible (open roof)">Convertible (open roof)</option>
+                        <option value="Wagon">Wagon</option>
+                        <option value="Van / MPV (7+ seats, family/commercial use)">Van / MPV (7+ seats, family/commercial use)</option>
+                    </select>
+                    <label for="bodyType_subcate" class="text-dark">Body Type</label>
+                    <div class="text-end text-muted small">(Sedan, SUV, Hatchback, Coupe, Truck)</div>
+                    @if (bodyType_subcate?.invalid && bodyType_subcate?.dirty && bodyType_subcate?.touched) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (bodyType_subcate?.hasError('required')) {
+                        <div>body type is required.🤔</div>
+                        }
+                        @if (bodyType_subcate?.hasError('bodyType')) {
+                        <div>Invalid body Type format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Body Type!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <select class="form-select text-dark" id="driveType_subcate" formControlName="driveType">
+                        <option value="0" disabled>Select Body Type</option>
+                        <option value="FWD (Front-Wheel Drive)">FWD (Front-Wheel Drive)</option>
+                        <option value="RWD (Rear-Wheel Drive)">RWD (Rear-Wheel Drive)</option>
+                        <option value="AWD (All-Wheel Drive)">AWD (All-Wheel Drive)</option>
+                        <option value="4WD (Four-Wheel Drive)">4WD (Four-Wheel Drive)</option>
+                    </select>
+                    <label for="driveType_subcate" class="text-dark">Drive Type</label>
+                    <div class="text-end text-muted small">(e.g., FWD, RWD, AWD, 4WD)</div>
+                    @if (driveType_subcate?.invalid && driveType_subcate?.dirty && driveType_subcate?.touched) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (driveType_subcate?.hasError('required')) {
+                        <div>drive type is required.🤔</div>
+                        }
+                        @if (driveType_subcate?.hasError('driveType')) {
+                        <div>Invalid drive Type format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid drive Type!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <select class="form-select text-dark" id="seatingCapacity_subcate"
+                        formControlName="seatingCapacity">
+                        <option value="" disabled>Select Seating Capacity</option>
+                        @for (seat of [2,4,5,6,7,8]; track seat) {
+                        <option [value]="seat">{{ seat }}</option>
+                        }
+                    </select>
+                    <label for="seatingCapacity_subcate" class="text-dark">Seating Capacity</label>
+                    <div class="text-end text-muted small">(e.g., 4, 5, 7 seats)</div>
+                    @if (seatingCapacity_subcate?.invalid && seatingCapacity_subcate?.dirty &&
+                    seatingCapacity_subcate?.touched) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (seatingCapacity_subcate?.hasError('required')) {
+                        <div>seating Capacity is required.🤔</div>
+                        }
+                        @if (seatingCapacity_subcate?.hasError('seatingCapacity')) {
+                        <div>Invalid seating Capacity format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Seating Capacity!</div>
+                }
+
+
+
+                <div class="form-floating pb-2">
+                    <select class="form-select text-dark" id="fuelType_subcate" formControlName="fuelType">
+                        <option value="" disabled>Select Fuel Type</option>
+                        @for (fuel of ['Petrol','Diesel','Hybrid','Electric','CNG','LPG']; track fuel) {
+                        <option [value]="fuel">{{ fuel }}</option>
+                        }
+                    </select>
+                    <label for="fuelType_subcate" class="text-dark">Fuel Type</label>
+                    <div class="text-end text-muted small">(e.g., Petrol, Diesel, Hybird etc.)</div>
+                    @if (fuelType_subcate?.invalid && fuelType_subcate?.dirty && fuelType_subcate?.touched) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (fuelType_subcate?.hasError('required')) {
+                        <div>fuel type is required.🤔</div>
+                        }
+                        @if (fuelType_subcate?.hasError('fuelType')) {
+                        <div>Invalid fuel Type format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid fuel Type!</div>
+                }
+
+
+
+                <div class="form-floating pb-2">
+                    <input type="text" class="form-control text-secondary" id="variant_subcate" formControlName="variant"
+                        placeholder="" required>
+                    <label for="variant_subcate" class="text-dark">Variant</label>
+                    <div class="text-end text-muted small">(e.g., GLi 1.3, Civic Turbo, Corolla XLi)
+                    </div>
+                    @if (variant_subcate?.invalid && variant_subcate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (variant_subcate?.hasError('required')) {
+                        <div>Variant is required.🤔</div>
+                        }
+                        @if (variant_subcate?.hasError('variant')) {
+                        <div>Invalid variant format.❗</div>
+                        }
+                        @if (variant_subcate?.hasError('pattern')) {
+                        <div>Variant should only contain letters, numbers, spaces, and hyphens.❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Variant!</div>
+                }
+
+
+                 <div class="form-floating pb-2">
+                    <input type="text" class="form-control text-secondary" id="colorOptions_subcate" formControlName="colorOptions"
+                        placeholder="" required>
+                    <label for="colorOptions_subcate" class="text-dark">Avalaible Color</label>
+                    <div class="text-end text-muted small">(e.g., Red, Red, Black, Red, Black, White)
+                    </div>
+                    @if (colorOptions_subcate?.invalid && colorOptions_subcate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (colorOptions_subcate?.hasError('required')) {
+                        <div>Color is required.🤔</div>
+                        }
+                        @if (colorOptions_subcate?.hasError('colorOptions')) {
+                        <div>Invalid color format.❗</div>
+                        }
+                        @if (colorOptions_subcate?.hasError('pattern')) {
+                        <div>Color should not contain special Characters "Red123", "Blue&#64;Green", "Red, , White"❌</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Color!</div>
+                }
+
+
+                <div class="form-floating pb-2">
+                    <input type="file" (change)="onFileSelectedSubCategory($event)"
+                        class="form-control text-secondary" id="image_subcate" placeholder="Upload your Image" required>
+                    <label for="image_subcate" class="text-dark">Image</label>
+                    @if (image_subcate?.invalid && image_subcate?.dirty) {
+                    <div class="d-flex justify-content-end text-danger">
+                        @if (image_subcate?.hasError('required')) {
+                        <div>image is required.🤔</div>
+                        }
+                        @if (image_subcate?.hasError('image')) {
+                        <div>Invalid Image format.❗</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                @if(SubCateForm.errors?.['invalidsubcategoryform']) {
+                <div class="text-danger">Invalid Car Model Image!</div>
+                }
+
+                <div class="py-3">
+                    <button type="submit" class="addsubcategaory btn rounded-pill border fw-medium w-100">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="card shadow-sm border-0 mt-5">
+    <div class="card-body text-center py-5">
+        <h3 class="fw-medium text-danger">PakClassified</h3>
+        <p class="text-muted mb-3">
+            Pakistan’s trusted online marketplace for buying, selling, and comparing cars.
+            With a secure and transparent process, we help you connect with the right buyers
+            and sellers — fast, easy, and reliable!
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a [routerLink]="['/PakClassified/#info/about']" class="learnmore btn border rounded-pill px-4">Learn
+                More</a>
+            <a [routerLink]="['/www.PakClassified.com']" class="btn btn-danger rounded-pill px-4">Browse Cars</a>
+        </div>
+    </div>
+</div>

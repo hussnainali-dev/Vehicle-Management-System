@@ -1,0 +1,61 @@
+<button (click)="onClick()" class="ad-card-btn btn w-100 h-100 p-0 border-0">
+  
+  <div class="ad-card shadow-sm border-0 overflow-hidden h-100">
+    
+    <span class="status-badge position-absolute badge fw-normal">
+      {{ advertisementStatus() }} • {{ advertisementType() }}
+    </span>
+
+    <div class="ad-image-container position-relative overflow-hidden">
+      <img 
+        [src]="advertisementImage()" 
+        [alt]="advertisementName()"
+        class="ad-image w-100"
+        loading="lazy">
+      <div class="image-overlay"></div>
+    </div>
+
+
+    <div class="ad-card-body">
+      
+
+      <h6 class="ad-title fw-medium">
+        {{ advertisementName() }}
+      </h6>
+
+      <div class="price-section">
+        <span class="price-value fw-medium">
+          {{ formatPakistaniCurrency( advertisementPrice())}}
+        </span>
+      </div>
+
+
+      <div class="details-grid">
+        
+        <div class="detail-row">
+          <span class="detail-label">Condition</span>
+          <span class="condition-badge fw-medium">{{ advertisementCondition() }}</span>
+        </div>
+
+
+        <div class="detail-row">
+          <span class="detail-label">Manufacturer</span>
+          <span class="detail-value fw-medium">{{ advertisementCategoryName() }}</span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Posted</span>
+          <span class="detail-value fw-medium">{{ advertisementCreatedDate() | date: 'MMM d, y' }}</span>
+        </div>
+      </div>
+
+
+      <div class="location-section">
+        <i class="fa-solid fa-location-dot location-icon"></i>
+        <span class="location-text">
+          {{ advertisementCityAreaName() }}{{ advertisementCityName() ? ', ' + advertisementCityName() : '' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</button>

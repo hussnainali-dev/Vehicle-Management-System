@@ -1,0 +1,15 @@
+.privacy-policy h1 {
+  font-weight: 600;
+}
+
+.privacy-policy .card {
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+@media (max-width: 991px) {
+  .privacy-policy .sticky-top {
+    position: static !important;
+    margin-top: 1rem;
+  }
+}

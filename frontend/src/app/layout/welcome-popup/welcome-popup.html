@@ -1,0 +1,222 @@
+@if (showPopup()) {
+<div
+  class="welcome-modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Welcome to PakClassified"
+  (click)="closeOnOutsideClick($event)"
+>
+  <div class="welcome-modal-wrapper" [class.auth-mode]="view() === 'auth'">
+    <div class="welcome-modal">
+      <button
+        type="button"
+        class="modal-close-btn"
+        aria-label="Close welcome modal"
+        (click)="closePopup()"
+      >
+        &times;
+      </button>
+
+      @if (view() === 'welcome') {
+      <!-- ============ WELCOME VIEW ============ -->
+      <div class="welcome-view">
+        <!-- Hero -->
+        <div class="hero">
+          <span class="orb orb-1" aria-hidden="true"></span>
+          <span class="orb orb-2" aria-hidden="true"></span>
+          <span class="orb orb-3" aria-hidden="true"></span>
+
+          <div class="brand-icon">
+            <span class="ring" aria-hidden="true"></span>
+            <i class="fas fa-car"></i>
+          </div>
+
+          <h2 class="modal-title">
+            Welcome to <span class="accent">PakClassified</span>
+          </h2>
+          <p class="modal-subtitle">Pakistan's Most Trusted Car Marketplace</p>
+
+          <div class="road" aria-hidden="true">
+            <i class="fas fa-car-side road-car"></i>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-content-wrapper">
+          <div class="features-section">
+            <div class="feature-item" style="--i: 1">
+              <div class="feature-icon verified"><i class="fas fa-shield-alt"></i></div>
+              <h4>Verified Listings</h4>
+              <p>Authentic cars from trusted sellers</p>
+            </div>
+            <div class="feature-item" style="--i: 2">
+              <div class="feature-icon compare"><i class="fas fa-balance-scale"></i></div>
+              <h4>Compare &amp; Decide</h4>
+              <p>Side-by-side comparison tools</p>
+            </div>
+            <div class="feature-item" style="--i: 3">
+              <div class="feature-icon price"><i class="fas fa-tag"></i></div>
+              <h4>Fair Pricing</h4>
+              <p>Market insights &amp; price trends</p>
+            </div>
+          </div>
+
+          <div class="cta-section">
+            @if (!isLoggedIn()) {
+            <div class="auth-options">
+              <p class="cta-text">Start your car trading journey today!</p>
+              <div class="button-group">
+                <button type="button" class="btn-primary" (click)="openAuth('login')">
+                  <i class="fas fa-sign-in-alt me-2"></i> Login
+                </button>
+                <button type="button" class="btn-secondary" (click)="openAuth('register')">
+                  <i class="fas fa-user-plus me-2"></i> Create Account
+                </button>
+              </div>
+              <button type="button" class="skip-link" (click)="closePopup()">
+                Continue as Guest →
+              </button>
+            </div>
+            } @else {
+            <div class="welcome-message">
+              <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+              <p class="welcome-text">Welcome back! 🎉</p>
+              <p class="sub-text">Ready to find your dream car?</p>
+              <button type="button" class="btn-explore" (click)="closePopup()">
+                Explore Cars <i class="fas fa-arrow-right ms-2"></i>
+              </button>
+            </div>
+            }
+          </div>
+
+        <div class="trust-badge">
+          <i class="fas fa-lock me-2"></i>
+          <span>Secure &amp; Transparent Platform</span>
+        </div>
+      </div>
+      </div>
+      }
+       @else {
+      <!-- ============ AUTH VIEW (sliding card) ============ -->
+      <div class="auth-view auth-shell">
+        <button type="button" class="back-link" (click)="backToWelcome()">← Back</button>
+
+        <div class="border-shell">
+          <main class="auth-card" [class.active]="authMode() === 'register'">
+            <div class="curved-shape" aria-hidden="true"></div>
+            <div class="curved-shape2" aria-hidden="true"></div>
+
+            <!-- LOGIN -->
+            <section
+              class="form-box login"
+              aria-label="Sign in"
+              [attr.inert]="authMode() === 'register' ? '' : null"
+            >
+              <h1 class="form-title">Sign In</h1>
+              <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+                <div class="input-box">
+                  <input
+                    type="text"
+                    id="loginUsername"
+                    formControlName="username"
+                    placeholder=" "
+                    autocomplete="username"
+                    required
+                  />
+                  <label for="loginUsername">Username</label>
+                </div>
+                <div class="input-box">
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    formControlName="password"
+                    placeholder=" "
+                    autocomplete="current-password"
+                    required
+                  />
+                  <label for="loginPassword">Password</label>
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+                <p class="switch-row">
+                  Don't have an account?
+                  <button type="button" class="switch-btn" (click)="setAuthMode('register')">
+                    Sign Up
+                  </button>
+                </p>
+              </form>
+            </section>
+
+            <aside
+              class="info-content login"
+              [attr.aria-hidden]="authMode() === 'register' ? 'true' : 'false'"
+            >
+              <h2 class="gold-heading">Welcome<br /><em>Back!</em></h2>
+              <p class="info-copy">Sign in to pick up right where you left off.</p>
+            </aside>
+
+            <!-- REGISTER -->
+            <section
+              class="form-box register"
+              aria-label="Create account"
+              [attr.inert]="authMode() === 'login' ? '' : null"
+            >
+              <h1 class="form-title">Register</h1>
+              <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+                <div class="input-box">
+                  <input
+                    type="text"
+                    id="regUsername"
+                    formControlName="username"
+                    placeholder=" "
+                    autocomplete="username"
+                    required
+                  />
+                  <label for="regUsername">Username</label>
+                </div>
+                <div class="input-box">
+                  <input
+                    type="email"
+                    id="regEmail"
+                    formControlName="email"
+                    placeholder=" "
+                    autocomplete="email"
+                    required
+                  />
+                  <label for="regEmail">Email</label>
+                </div>
+                <div class="input-box">
+                  <input
+                    type="password"
+                    id="regPassword"
+                    formControlName="password"
+                    placeholder=" "
+                    autocomplete="new-password"
+                    required
+                  />
+                  <label for="regPassword">Password</label>
+                </div>
+                <button type="submit" class="btn-submit">Register</button>
+                <p class="switch-row">
+                  Already have an account?
+                  <button type="button" class="switch-btn" (click)="setAuthMode('login')">
+                    Sign In
+                  </button>
+                </p>
+              </form>
+            </section>
+
+            <aside
+              class="info-content register"
+              [attr.aria-hidden]="authMode() === 'login' ? 'true' : 'false'"
+            >
+              <h2 class="gold-heading"><em>Welcome!</em></h2>
+              <p class="info-copy">Create your account in seconds.</p>
+            </aside>
+          </main>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
+}

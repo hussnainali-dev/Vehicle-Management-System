@@ -1,0 +1,88 @@
+
+
+html, body { height: 100%; }
+body { 
+    margin: 0; 
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    /* background: #f7f7f8; */
+    background: white;
+}
+
+.success-snackbar {
+    color: white;
+    background: #292E49;
+    font-weight: 500;
+    align-content: center;
+    border-radius: 2px;
+}
+
+.showError {
+    height: 250px;
+    width: 440px;
+    font-size: 12px;
+}
+.errortitle {
+    font-size: medium;
+    font-weight: 500;
+}
+.errorbutton {
+    width: 100px;
+    height: 40px;
+    font-size: 12px;
+    background-color: #292E49;
+}
+
+.showSuccess {
+    height: 250px;
+    width: 440px;
+    font-size: 12px;
+}
+
+.successtitle {
+    font-size: 17px;
+    font-weight: 500;
+}
+.successbutton {
+    width: 100px;
+    height: 40px;
+    font-size: 12px;
+}
+
+.showinfo {
+    height: 250px;
+    width: 440px;
+    font-size: 12px;
+}
+
+.showinfotitle {
+    font-size: 18px;
+    font-weight: 500;
+}
+.showinfobutton {
+    width: 100px;
+    height: 40px;
+    font-size: 11px;
+}
+
+.logoutpopup {
+   height: 250px;
+    width: 440px;
+    font-size: 11px;
+}
+
+.logouttitle {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.confirmbutton {
+    width: 100px;
+    font-size: 12px;
+    height: 40px;
+}
+
+.cancelbutton {
+   width: 100px;
+   font-size: 12px;
+   height: 40px;
+}

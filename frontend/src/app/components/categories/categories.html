@@ -1,0 +1,95 @@
+<div class="label container-fluid d-flex justify-content-center bg-light mb-3 mt-3 py-5">
+  <div class="text-center">
+    <h2 class="text-dark fw-medium">Explore Cars by Categories</h2>
+    <p class="text-secondary mt-2">Trusted car brands with models you love — all in one place.</p>
+  </div>
+</div>
+
+@if (loadError) {
+<div class="container">
+  <div class="alert alert-warning" role="alert">
+    Unable to load vehicle categories right now. Please check the server connection and try again.
+  </div>
+</div>
+}
+
+@if(category != null && category.length > 0) {
+
+<div class="container-fluid py-5">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    @for (cate of category; track cate.id) {
+    <div class="col">
+      <div class="position-relative category-card-wrapper">
+  
+        <button 
+          [routerLink]="['/PakClassified/', cate.name, cate.id]" 
+          class="btn card w-100 p-0 border-0 shadow-sm category-card-btn">
+          
+          <div class="card h-100 text-center border-0 overflow-hidden">
+            
+            <div class="position-relative bg-gradient-light image-container">
+              <img 
+                [src]="cate?.image" 
+                class="card-img-top p-3" 
+                [alt]="cate.name"
+                loading="lazy">
+              <div class="overlay-gradient"></div>
+            </div>
+
+            <div class="card-body py-3 px-3">
+              <h6 class="card-title fw-medium mb-3 text-dark">
+                {{ cate.name }}
+              </h6>
+
+              <div class="d-flex justify-content-between align-items-center px-2 py-2 bg-light rounded-3">
+                    <span class="text-muted small fw-medium">Available vehicles</span>
+                <span class="badge rounded-pill bg-danger px-3 py-2">
+                  {{ (subCategoryCounts[cate.id] || []).length }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+    
+        @if (authService.isAdmin()) {
+        <button 
+          type="button" 
+          class="btn btn-sm btn-danger position-absolute delete-btn"
+          (click)="deleteCarBrandCategory(cate.id)"
+          title="Delete Category">
+          <i class="bi bi-trash"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+            <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+          </svg>
+        </button>
+        }
+      </div>
+    </div>
+    }
+      </div>
+</div>
+  }
+
+
+@else {
+<div class="container-fluid py-5">
+  <div class="card shadow border-0 mx-auto text-center p-3" style="max-width: 650px; border-radius: 16px;">
+    <div class="card-body">
+      <h4 class="text-dark fw-medium mb-3">
+        🚫 No Car Brand Is Available
+      </h4>
+      <h6 class="text-secondary mb-3">
+        We couldn’t find any car brand category at the moment.
+      </h6>
+      <p class="text-muted mb-4">
+        Please check back soon — new car brand are updated regularly on <span
+          class="fw-medium text-danger">PakClassified</span>.
+      </p>
+    </div>
+  </div>
+</div>
+}
+
+

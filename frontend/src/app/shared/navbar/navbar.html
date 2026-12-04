@@ -1,0 +1,84 @@
+<header id="mainheader" class="pk-header sticky-top" [class.scrolled]="isScrolled()">
+  <div class="container-xl">
+    <nav class="pk-nav" aria-label="Main navigation">
+
+      <!-- Logo -->
+      <a class="pk-logo" routerLink="/" aria-label="PakClassified home" (click)="closeAll()">
+        <span class="pk-brand-mark"><i class="fas fa-car"></i></span>
+        <span class="pk-brand-text">Pak<span>Classified</span></span>
+      </a>
+
+      <!-- Links + actions (inline on desktop, card on mobile) -->
+      <div class="pk-menu" id="pkMenu" [class.open]="menuOpen()">
+
+        <ul class="pk-links">
+          @if (authService.isAdmin()) {
+          <li>
+            <a class="pk-link pk-water" routerLink="/PakClassified/admin/dashboard"
+              routerLinkActive="active-link" (click)="closeAll()">Admin</a>
+          </li>
+          }
+          <li>
+            <a class="pk-link pk-water" routerLink="/" routerLinkActive="active-link"
+              [routerLinkActiveOptions]="{ exact: true }" (click)="closeAll()">Home</a>
+          </li>
+          <li>
+            <a class="pk-link pk-water" routerLink="/PakClassified/info/about"
+              routerLinkActive="active-link" (click)="closeAll()">About</a>
+          </li>
+          <li class="pk-has-dropdown" [class.open]="catOpen()">
+            <button type="button" class="pk-link pk-water pk-caret" aria-haspopup="true"
+              [attr.aria-expanded]="catOpen()" (click)="toggleCat()">
+              Categories <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <ul class="pk-dropdown">
+              @for (c of cate(); track c.id) {
+              <li>
+                <a class="pk-water" routerLinkActive="active-link"
+                  [routerLink]="['/PakClassified', c.name, c.id]" (click)="closeAll()">
+                  {{ c.name }}
+                </a>
+              </li>
+              } @empty {
+              <li><span class="pk-empty">No categories yet</span></li>
+              }
+            </ul>
+          </li>
+          <li>
+            <a class="pk-link pk-water" routerLink="/PakClassified/info/contact"
+              routerLinkActive="active-link" (click)="closeAll()">Contact</a>
+          </li>
+        </ul>
+
+        <div class="pk-cta">
+          @if (!authService.isLoggedIn()) {
+          <a class="pk-btn pk-btn-ghost pk-water" routerLink="/PakClassified/login/form"
+            (click)="closeAll()">Sign in</a>
+          <a class="pk-btn pk-btn-light pk-water pk-water-red" routerLink="/PakClassified/Signup/form"
+            (click)="closeAll()">Sign up</a>
+          } @else {
+          <a class="pk-btn pk-btn-light pk-water pk-water-red" routerLink="/PakClassified/user/advertise/form"
+            (click)="closeAll()">
+            <i class="fas fa-plus-circle" aria-hidden="true"></i>Post advertisement
+          </a>
+          }
+        </div>
+      </div>
+
+      <!-- Avatar only (no text) -->
+      @if (authService.isLoggedIn()) {
+      <a class="pk-avatar-link pk-water" routerLink="/PakClassified/user/dashboard"
+        routerLinkActive="active-link" aria-label="Go to your dashboard" (click)="closeAll()">
+        <img [src]="userImage" alt="" width="46" height="46" class="pk-avatar">
+      </a>
+      }
+
+      <!-- Mobile toggle -->
+      <button class="pk-toggler pk-water" type="button" aria-controls="pkMenu"
+        [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation" (click)="toggleMenu()">
+        <i class="fas" [class.fa-bars]="!menuOpen()" [class.fa-times]="menuOpen()" aria-hidden="true"></i>
+      </button>
+
+    </nav>
+  </div>
+</header>

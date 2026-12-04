@@ -1,0 +1,213 @@
+<button (click)="openModal()" type="button" class="btn btn-outline-primary fw-semibold rounded-1">
+  <i class="fa-solid fa-user-pen"></i>
+</button>
+
+
+<!-- Edit User Modal -->
+<div class="modal fade" id="EditUserModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+  aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form [formGroup]="EditUserForm" (ngSubmit)="edituserSubmit()">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5 text-secondary fw-semibold" id="staticBackdropLabel">Edit User Information</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-floating pb-2">
+            <input type="text" class="form-control text-secondary" id="edituser_name" formControlName="name"
+              placeholder="Enter name" required>
+            <label for="edituser_name" class="text-dark">Name</label>
+            @if (edituser_name?.invalid && edituser_name?.dirty) {
+            <div class="d-flex justify-content-end text-danger">
+              @if (edituser_name?.hasError('required')) {
+              <div>Name is required. 🤔</div>
+              }
+              @if (edituser_name?.hasError('name')) {
+              <div>Invalid name format. ❗</div>
+              }
+              @if (edituser_name?.hasError('maxlength')) {
+              <div>Maximum length allowed 25 characters. ❌</div>
+              }
+              @if (edituser_name?.hasError('pattern')) {
+              <div>Name should not contain numbers or special characters. ❌</div>
+              }
+            </div>
+            }
+          </div>
+
+
+          <div class="form-floating pb-2">
+            <input type="email" class="form-control text-secondary" id="edituser_email" formControlName="email"
+              placeholder="Enter email" required>
+            <label for="edituser_email" class="text-dark">Email</label>
+            @if(edituser_email?.invalid && edituser_email?.dirty) {
+            <div class="d-flex justify-content-end text-danger">
+              @if (edituser_email?.hasError('required')) {
+              <div>Email is required. 🤔</div>
+              }
+              @if (edituser_email?.hasError('email')) {
+              <div>Invalid Signup email format. ❗</div>
+              }
+              @if (edituser_email?.hasError('maxLength')) {
+              <div>Maximmun allowed characters are 20. ❌</div>
+              }
+              @if (edituser_email?.hasError('pattern')) {
+              <div>Email should be in proper format. ❌</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="form-floating pb-2">
+            <input type="password" class="form-control text-secondary" id="edituser_password" formControlName="password"
+              placeholder="Enter your password" required>
+            <label for="edituser_password" class="text-dark">Password</label>
+            @if (edituser_password?.invalid && edituser_password?.dirty) {
+            <div class="d-flex justify-content-end text-danger">
+              @if (edituser_password?.hasError('required')) {
+              <div>Password is required. 🤔</div>
+              }
+              @if (edituser_password?.hasError('password')) {
+              <div>Invalid password format. ❗</div>
+              }
+              @if (edituser_password?.hasError('minlength')) {
+              <div>Password length must be 8 characters. ❌</div>
+              }
+              @if (edituser_password?.hasError('pattern')) {
+              <div>Password must contain at least one uppercase letter, one lowercase letter, one number, and one
+                special character. ❌</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="form-floating pb-2">
+            <input type="text" class="form-control text-secondary" id="edituser_securityquestion"
+              formControlName="securityQuestion" placeholder=" " required>
+            <label for="edituser_securityquestion" class="text-dark">Security Question</label>
+            @if (edituser_securityquestion?.invalid && edituser_securityquestion?.dirty) {
+            <div class="d-flex justify-content-end text-danger">
+              @if (edituser_securityquestion?.hasError('required')) {
+              <div>SecurityQuestion is required. 🤔</div>
+              }
+              @if (edituser_securityquestion?.hasError('securityquestion')) {
+              <div>Invalid SecurityQuestion format. ❗</div>
+              }
+              @if (edituser_securityquestion?.hasError('maxlength')) {
+              <div>SecurityQuestion maximum characters length allowed 100. ❌</div>
+              }
+              @if (edituser_securityquestion?.hasError('pattern')) {
+              <div>SecurityQuestion should not contain special characters. ❌</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="form-floating pb-2">
+            <input type="text" class="form-control text-secondary" id="edituser_securityanswer"
+              formControlName="securityAnswer" placeholder=" " required>
+            <label for="edituser_securityanswer" class="text-dark">Security Answer</label>
+            @if (edituser_securityanswer?.invalid && edituser_securityanswer?.dirty) {
+            <div class="d-flex justify-content-end text-danger">
+              @if (edituser_securityanswer?.hasError('required')) {
+              <div>SecurityAnswer is required. 🤔</div>
+              }
+              @if (edituser_securityanswer?.hasError('securityanswer')) {
+              <div>Invalid SecurityAnswer format. ❗</div>
+              }
+              @if (edituser_securityanswer?.hasError('maxlength')) {
+              <div>SecurityAnswer maximum characters length allowed 100. ❌</div>
+              }
+              @if (edituser_securityanswer?.hasError('pattern')) {
+              <div>SecurityAnswer should not contain special characters. ❌</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="form-floating pb-2">
+            <select class="form-select text-dark" name="roleid" id="edituser_roleid" formControlName="roleId">
+              <option [ngValue]="null" disabled>Select Role</option>
+              @for(role of roles;track role.id){
+              <option [ngValue]="role.id">{{role.name}}</option>
+              }
+            </select>
+            <label for="edituser_roleid" class="text-dark">Role</label>
+            @if (edituser_roleid?.invalid && edituser_roleid?.dirty && edituser_roleid?.touched) {
+            <div class="d-flex justify-content-end text-danger">
+              @if (edituser_roleid?.hasError('required')) {
+              <div>Role is required. 🤔</div>
+              }
+              @if (edituser_roleid?.hasError('roleid')) {
+              <div>Invalid role Id format. ❗</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-floating pb-2">
+                <input type="date" class="form-control text-secondary" id="edituser_dateofbirth"
+                  formControlName="dateOfBirth" placeholder="Enter your Birth Date" required>
+                <label for="edituser_dateofbirth" class="text-dark">Birth Of Date</label>
+                @if (edituser_dateofbirth?.invalid && edituser_dateofbirth?.dirty) {
+                <div class="d-flex justify-content-end text-danger">
+                  @if (edituser_dateofbirth?.hasError('required')) {
+                  <div>Date Of Birth is required. 🤔</div>
+                  }
+                  @if (edituser_dateofbirth?.hasError('dateofbirth')) {
+                  <div>Invalid Date of Birth format. ❗</div>
+                  }
+                  @if (edituser_dateofbirth?.hasError('pattern')) {
+                  <div>Date of Birth should be in the format YYYY-MM-DD. ❌</div>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-floating pb-2">
+                <input type="tel" pattern="^(?:\+92|0)?3[0-9]{9}$" class="form-control text-secondary"
+                  id="edituser_contactnumber" formControlName="contactNumber" placeholder="Enter your Contact Number"
+                  required>
+                <label for="edituser_contactnumber" class="text-dark">Contact Number</label>
+                @if (edituser_contactnumber?.invalid && edituser_contactnumber?.dirty) {
+                <div class="d-flex justify-content-end text-danger">
+                  @if (edituser_contactnumber?.hasError('required')) {
+                  <div>Contact Number is required. 🤔</div>
+                  }
+                  @if (edituser_contactnumber?.hasError('contactnumber')) {
+                  <div>Invalid Contact Number format. ❗</div>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="form-floating pb-2">
+            <input type="file" (change)="onFileSelected($event)" class="form-control text-secondary" id="edituser_image"
+              placeholder="Upload your Image" required>
+            <label for="edituser_image" class="text-dark">Image</label>
+            @if (edituser_image?.invalid && edituser_image?.dirty) {
+            <div class="d-flex justify-content-end text-danger">
+              @if (edituser_image?.hasError('required')) {
+              <div>image is required. 🤔</div>
+              }
+              @if (edituser_image?.hasError('image')) {
+              <div>Invalid Image format. ❗</div>
+              }
+            </div>
+            }
+          </div>
+        </div>
+        <div class="modal-footer justify-content-start">
+          <button type="submit" class="btn btn-outline-primary w-100 rounded-5">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

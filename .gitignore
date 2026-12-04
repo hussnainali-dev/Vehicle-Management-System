@@ -1,0 +1,36 @@
+# Python / Django
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+db.sqlite3
+.env
+.env.*
+*.log
+media/
+staticfiles/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs & OS
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Unused large video assets (Contact1.mp4 exceeds GitHub 100 MB limit)
+frontend/public/video/Contact1.mp4
+frontend/public/video/Carousel main 2.mp4
+frontend/public/video/Carousel Main.mp4
+frontend/public/video/Car Speedo Meter.mp4

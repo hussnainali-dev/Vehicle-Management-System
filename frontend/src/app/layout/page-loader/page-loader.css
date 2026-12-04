@@ -1,0 +1,66 @@
+
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+}
+
+.wheel {
+  fill: rgb(128, 128, 128);
+  font-size: 100px;
+  width: 80px;
+  height: 100px;
+  border-radius: 6em;
+  text-align: center;
+  animation: rolling 1s linear infinite;
+}
+
+#rim {
+  fill: rgb(203 11 11);
+}
+
+#tire {
+  fill: rgb(16 16 16);
+}
+
+.road {
+  position: fixed;
+  margin-top: 76px;
+  width: 10%;
+  height: 5px;
+  border-radius: 5em;
+  background-color: rgb(16 16 16);
+  animation: road-move 2s linear infinite;
+}
+.text {
+  position: fixed;
+  margin-top: 130px;
+  width: 12.5%;
+  justify-content: center;
+  align-items: center;
+  padding: 0px;
+}
+
+@keyframes rolling {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes road-move {
+  from {
+    transform: translateX(-140%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}

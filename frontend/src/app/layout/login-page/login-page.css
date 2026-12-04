@@ -1,0 +1,346 @@
+:host {
+    --lp-ink: #292E49;
+    --lp-red: #dc3545;
+    --lp-red-dark: #c82333;
+    --lp-line: #dfe3ea;
+    --lp-muted: #64748b;
+}
+
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 140px);
+    padding: 2.5rem 1rem;
+    background: linear-gradient(to right, #ffffff, #ece9e6);
+}
+
+.login-shell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 980px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(41, 46, 73, 0.18);
+}
+
+.login-aside {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2.5rem;
+    overflow: hidden;
+    background: linear-gradient(160deg, #353b5f 0%, #292E49 45%, #1f2339 100%);
+    color: #fff;
+}
+
+.login-aside::before,
+.login-aside::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-aside::before {
+    top: -150px;
+    right: -150px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(220, 53, 69, 0.38) 0%, rgba(220, 53, 69, 0) 70%);
+}
+
+.login-aside::after {
+    bottom: -170px;
+    left: -170px;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.login-aside > * {
+    position: relative;
+    z-index: 1;
+}
+
+.aside-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    align-self: flex-start;
+    text-decoration: none;
+    color: #fff;
+}
+
+.aside-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--lp-red);
+    font-size: 1.05rem;
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+}
+
+.aside-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.aside-name span {
+    color: #aab2c8;
+    font-weight: 600;
+}
+
+.aside-body {
+    margin-block: auto;
+}
+
+.aside-body h2 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.aside-body h2::before {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin-bottom: 1.25rem;
+    border-radius: 4px;
+    background: var(--lp-red);
+}
+
+.aside-body > p {
+    max-width: 36ch;
+    margin-bottom: 1.75rem;
+    color: #c5cbdc;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.aside-points {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aside-points li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    font-weight: 500;
+}
+
+.aside-points li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.aside-points i {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(220, 53, 69, 0.18);
+    color: #ff8a95;
+    font-size: 0.95rem;
+}
+
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+    color: var(--lp-ink);
+}
+
+.panel-head {
+    margin-bottom: 1.5rem;
+}
+
+.panel-head h1 {
+    margin-bottom: 0.35rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.panel-head p {
+    margin: 0;
+    color: var(--lp-muted);
+}
+
+.form-control {
+    border-color: var(--lp-line);
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    border-color: var(--lp-ink);
+    box-shadow: 0 0 0 3px rgba(41, 46, 73, 0.12);
+}
+
+.form-floating > label {
+    color: var(--lp-muted);
+}
+
+.input-group > .form-floating > .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.eye-btn {
+    border: 1px solid var(--lp-line);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    padding: 0 1rem;
+    background: #fff;
+    color: var(--lp-muted);
+}
+
+.eye-btn:hover,
+.eye-btn:focus-visible {
+    color: var(--lp-ink);
+    background: #f4f5f8;
+}
+
+.invalid-feedback {
+    font-size: 0.85rem;
+}
+
+.login-btn {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--lp-ink);
+    border-radius: 10px;
+    background: var(--lp-ink);
+    color: #fff;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.login-btn:hover,
+.login-btn:focus-visible {
+    border-color: var(--lp-red);
+    background: var(--lp-red);
+    color: #fff;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 1.1rem;
+    color: var(--lp-muted);
+    font-size: 0.875rem;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--lp-line);
+}
+
+.social-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--lp-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--lp-ink);
+    font-weight: 500;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.social-btn:hover,
+.social-btn:focus-visible {
+    border-color: var(--lp-ink);
+    background: #f4f5f8;
+    color: var(--lp-ink);
+}
+
+.signup-line {
+    margin: 1.5rem 0 0.75rem;
+    text-align: center;
+    font-size: 0.925rem;
+    color: var(--lp-muted);
+}
+
+.signup-line a {
+    color: var(--lp-red);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.signup-line a:hover {
+    color: var(--lp-red-dark);
+    text-decoration: underline;
+}
+
+.home-btn {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 0.4rem 0.8rem;
+    border: none;
+    background: transparent;
+    color: var(--lp-muted);
+    font-weight: 500;
+}
+
+.home-btn:hover,
+.home-btn:focus-visible {
+    color: var(--lp-red);
+}
+
+@media (max-width: 767.98px) {
+    .login-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .login-aside {
+        gap: 0;
+        padding: 1.5rem;
+    }
+
+    .aside-body {
+        display: none;
+    }
+
+    .login-panel {
+        padding: 1.75rem 1.5rem;
+    }
+
+    .home-btn {
+        margin-top: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

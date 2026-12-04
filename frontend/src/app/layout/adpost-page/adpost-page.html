@@ -1,0 +1,562 @@
+<div class="label container-fluid d-flex justify-content-center py-4 mt-3">
+  <h4 class="fw-medium text-dark">Welcome to the <span class="text-danger">PakClassified Ad Posting</span> Page!</h4>
+</div>
+
+<div class="container">
+
+  <p class="mt-3">
+    Here you can easily create and publish your advertisement in just a few simple steps.
+    Whether you’re <span class="text-danger">selling your car</span>, promoting a service, or listing any product —
+    this is the place where thousands of <span class="text-danger">potential buyers</span> are waiting for you.
+  </p>
+  <ul class="list-unstyled mt-4">
+    <li>✔ Get instant visibility for your products and services</li>
+    <li>✔ Connect directly with genuine <span class="text-danger">buyers and sellers</span></li>
+    <li>✔ Manage and edit your ads anytime from your dashboard</li>
+    <li>✔ Safe, secure, and transparent <span class="text-danger">posting experience</span></li>
+  </ul>
+  <p class="mt-3">
+    👉 Start by filling out the details below, <span class="text-danger">upload clear photos</span>, and add an <span
+      class="text-danger">attractive description</span> —
+    your ad will be live in minutes!
+  </p>
+  <h5 class="mt-4">🚀 Your journey to successful selling begins right here.</h5>
+</div>
+
+
+<div class="container label p-5 rounded-3 shadow-sm mt-5 border 5em mb-5">
+
+
+  <form [formGroup]="PostAdvertisementForm" (ngSubmit)="postSubmit()">
+
+    @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+    <div class="alert alert-danger">Invalid Post Advertisemnt form. Try again!</div>
+    }
+
+    <div class="form-floating pb-3">
+      <input type="text" class="form-control" formControlName="Name" id="post_Name" placeholder="" required>
+      <label for="post_Name" class="fw-medium text-dark">Ad Title</label>
+      <div class="text-end text-muted small">(Enter Ad title, max 60 characters)</div>
+      @if (post_Name?.invalid && post_Name?.dirty) {
+      <div class="d-flex justify-content-end text-danger">
+        @if (post_Name?.hasError('required')){
+        <div>Advertisement title is required. 🤔</div>
+        }
+        @if (post_Name?.hasError('Name')){
+        <div>Invalid advertisement title format. ❗</div>
+        }
+        @if (post_Name?.hasError('maxlength')){
+        <div>Maximum length allowed 60 characters. ❌</div>
+        }
+        @if (post_Name?.hasError('pattern')){
+        <div>Name should not contain numbers or special characters. ❌</div>
+        }
+      </div>
+      }
+    </div>
+
+    @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+    <div class="text-danger">Invalid Title!</div>
+    }
+
+    <div class="form-floating pb-3">
+      <textarea class="form-control h-100" formControlName="Description" id="post_Description" rows="5" placeholder=""
+        required></textarea>
+      <label for="post_Description" class="fw-medium text-dark">Client Description</label>
+      <div class="text-end text-muted small">(Description up to 800 characters)</div>
+      @if (post_Description?.invalid && post_Description?.dirty) {
+      <div class="d-flex justify-content-end text-danger">
+        @if (post_Description?.hasError('required')){
+        <div>Description is required. 🤔</div>
+        }
+        @if (post_Description?.hasError('Description')){
+        <div>Invalid description format. ❗</div>
+        }
+        @if (post_Description?.hasError('maxlength')){
+        <div>Maximum length allowed 800 characters. ❌</div>
+        }
+        @if (post_Description?.hasError('pattern')){
+        <div>Description should not contain special characters. ❌</div>
+        }
+      </div>
+      }
+    </div>
+
+    @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+    <div class="text-danger">Invalid Description!</div>
+    }
+
+    <div class="row">
+      <div class="col-md-4">
+        <div class="form-floating pb-3">
+          <input type="number" min="1" class="form-control" formControlName="Price" id="post_Price" placeholder="" required>
+          <label for="post_Price" class="fw-medium text-dark">Price</label>
+          <div class="text-end text-muted small">(Enter price in numbers, e.g., 1500000)</div>
+          @if (post_Price?.invalid && post_Price?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_Price?.hasError('required')){
+            <div>Price is required. 🤔</div>
+            }
+            @if (post_Price?.hasError('Price')){
+            <div>Invalid Price format. ❗</div>
+            }
+            @if (post_Price?.hasError('pattern')){
+            <div>Price should not contain special characters. Only use Numeric values. ❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Price!</div>
+        }
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating">
+          <input type="text" class="form-control" formControlName="City" id="post_CityArea" placeholder="" required>
+          <label for="post_CityArea" class="fw-medium text-dark">City</label>
+          <div class="text-end text-muted small">(City where the vehicle is located)</div>
+          @if (post_CityArea?.invalid && post_CityArea?.dirty && post_CityArea?.touched) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_CityArea?.hasError('required')){
+            <div>City is required. 🤔</div>
+            }
+            @if (post_CityArea?.hasError('CityAreaId')){
+            <div>Invalid city area format. ❗</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid City!</div>
+        }
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating">
+          <select class="form-select" formControlName="TypeId" id="post_Type">
+            <option [ngValue]="null">Select</option>
+            @for(type of types;track type.id?? $index){
+            <option [ngValue]="type.id">{{type.name}}</option>
+            }
+          </select>
+          <label for="post_Type" class="fw-medium text-dark">Type</label>
+          <div class="text-end text-muted small">(Type e.g., for sale, wanted, exchange etc.)</div>
+          @if (post_Type?.invalid && post_Type?.dirty && post_Type?.touched) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_Type?.hasError('required')){
+            <div>Type is required. 🤔</div>
+            }
+            @if (post_Type?.hasError('TypeId')){
+            <div>Invalid type format. ❗</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Type!</div>
+        }
+      </div>
+    </div>
+
+
+    <div class="row pb-3">
+      <div class="col-md-4">
+        <label for="post_SubCategory" class="fw-medium px-2">Select Category</label>
+        <div class="form-floating">
+
+          <ng-select [items]="subcategories" bindLabel="name" bindValue="id" formControlName="SubCategoryId"
+            [searchable]="true" placeholder="" class="px-1">
+          </ng-select>
+          <div class="text-end text-muted small">(Choose the listing category)</div>
+
+          @if (post_SubCategory?.invalid && post_SubCategory?.dirty && post_SubCategory?.touched) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_SubCategory?.hasError('required')){
+            <div>Category is required. 🤔</div>
+            }
+            @if (post_SubCategory?.hasError('SubCategoryId')){
+            <div>Invalid Car Model format. ❗</div>
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+      <div class="text-danger">Invalid Category!</div>
+      }
+
+      <div class="col-md-4">
+        <div class="form-floating pb-2">
+          <input type="text" class="form-control" id="post_Manufacturer" formControlName="Manufacturer" required>
+          <label for="post_Manufacturer" class="text-dark">Manufacturer</label>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating pb-2">
+          <input type="text" class="form-control" id="post_Model" formControlName="Model" required>
+          <label for="post_Model" class="text-dark">Model</label>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating pb-2">
+          <input type="number" class="form-control text-secondary" id="post_Year" formControlName="Year" placeholder=""
+            required>
+          <label for="post_Year" class="text-dark">Model Year</label>
+          <div class="text-end text-muted small">(Manufacturing Year, e.g., 2023)</div>
+          @if (post_Year?.invalid && post_Year?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_Year?.hasError('required')) {
+            <div>Year is required.🤔</div>
+            }
+            @if (post_Year?.hasError('Year')) {
+            <div>Invalid Year format.❗</div>
+            }
+            @if (post_Year?.hasError('maxlength')) {
+            <div>Maximum length allowed 4 characters.❌</div>
+            }
+            @if (post_Year?.hasError('pattern')) {
+            <div>Please enter a valid year between 1900 and 2099.❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Model Year!</div>
+        }
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating pb-2">
+          <input type="number" class="form-control text-secondary" id="post_Mileage" formControlName="Mileage"
+            placeholder="" required>
+          <label for="post_Mileage" class="text-dark">Total Mileage</label>
+          <div class="text-end text-muted small">(e.g. only numbers, max 7 digits (e.g. 250000))</div>
+          @if (post_Mileage?.invalid && post_Mileage?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_Mileage?.hasError('required')) {
+            <div>Mileage is required.🤔</div>
+            }
+            @if (post_Mileage?.hasError('Mileage')) {
+            <div>Invalid Mileage format.❗</div>
+            }
+            @if (post_Mileage?.hasError('maxlength')) {
+            <div>Maximum length allowed 7 characters.❌</div>
+            }
+            @if (post_Mileage?.hasError('pattern')) {
+            <div>Please enter only numbers, max 7 digits (e.g. 250000).❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Mileage!</div>
+        }
+      </div>
+    </div>
+
+    <div class="row pb-3">
+      <div class="col-md-4">
+
+        <div class="form-floating pb-2">
+          <select class="form-select text-dark" id="post_Condition" formControlName="Condition">
+            <option value="0" disabled>Select Condition</option>
+            <option value="new">New</option>
+            <option value="used">Used</option>
+          </select>
+          <label for="post_Condition" class="text-dark fw-medium">Condition</label>
+          <div class="text-end text-muted small">(e.g., New, Used, Good etc.)</div>
+          @if (post_Condition?.invalid && post_Condition?.dirty && post_Condition?.touched) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_Condition?.hasError('required')) {
+            <div>condition is required.🤔</div>
+            }
+            @if (post_Condition?.hasError('condition')) {
+            <div>Invalid condition format.❗</div>
+            }
+          </div>
+          }
+        </div>
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Condition!</div>
+        }
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating pb-3">
+          <input type="text" class="form-control" formControlName="RegistrationCity" id="post_RegistrationCity"
+            placeholder="" required>
+          <label for="post_RegistrationCity" class="fw-medium text-dark">Registration City</label>
+          <div class="text-end text-muted small">(City e.g., Lahore, Faisalabad etc.)</div>
+          @if (post_RegistrationCity?.invalid && post_RegistrationCity?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_RegistrationCity?.hasError('required')){
+            <div>Registration City is required. 🤔</div>
+            }
+            @if (post_RegistrationCity?.hasError('RegistrationCity')){
+            <div>Invalid Registration City format. ❗</div>
+            }
+            @if (post_RegistrationCity?.hasError('pattern')){
+            <div>Registration City should not contain numbers or special characters. ❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Registration City!</div>
+        }
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating pb-3">
+          <input type="text" class="form-control" formControlName="NumberPlate" id="post_NumberPlate" placeholder=""
+            required>
+          <label for="post_NumberPlate" class="fw-medium text-dark">Car Number Plate</label>
+          <div class="text-end text-muted small">(e.g., LEB-1234 etc.)</div>
+          @if (post_NumberPlate?.invalid && post_NumberPlate?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_NumberPlate?.hasError('required')){
+            <div>Number Plate is required. 🤔</div>
+            }
+            @if (post_NumberPlate?.hasError('NumberPlate')){
+            <div>Invalid Number Plate format. ❗</div>
+            }
+            @if (post_NumberPlate?.hasError('pattern')){
+            <div>Number Plate should contain letters or number characters. ❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Number Plate!</div>
+        }
+      </div>
+    </div>
+
+    <div class="row pb-3">
+      <div class="col-md-4">
+        <div class="form-floating pb-3">
+          <input type="text" class="form-control" formControlName="ExteriorColor" id="post_ExteriorColor" placeholder=""
+            required>
+          <label for="post_ExteriorColor" class="fw-medium text-dark">Car Exterior Color</label>
+          <div class="text-end text-muted small">(e.g., Black, White, Metalic Grey etc.)</div>
+          @if (post_ExteriorColor?.invalid && post_ExteriorColor?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_ExteriorColor?.hasError('required')){
+            <div>ExteriorColor is required. 🤔</div>
+            }
+            @if (post_ExteriorColor?.hasError('ExteriorColor')){
+            <div>Invalid Exterior Color format. ❗</div>
+            }
+            @if (post_ExteriorColor?.hasError('pattern')){
+            <div>Exterior Color should not contain number or special characters. ❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Exterior Color!</div>
+        }
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating pb-3">
+          <div class="px-2 d-flex gap-3 pt-1">
+            <label for="post_IsRegistered" class="fw-medium text-dark">Is Registered</label>
+            <input type="radio" formControlName="IsRegistered" [value]="true" /> Yes
+            <input type="radio" formControlName="IsRegistered" [value]="false" /> No
+          </div>
+          <div class="text-end text-muted small mt-2">(Is the vehicle registered? Yes/No)</div>
+          @if (post_IsRegistered?.invalid && post_IsRegistered?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_IsRegistered?.hasError('required')){
+            <div>Is Registered is required. 🤔</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid IsRegistered!</div>
+        }
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-floating pb-3">
+          <div class="px-2 d-flex gap-3 pt-1">
+            <label for="post_IsNegotiable" class="fw-medium text-dark">Is Negotiable</label>
+            <input type="radio" formControlName="IsNegotiable" [value]="true" /> Yes
+            <input type="radio" formControlName="IsNegotiable" [value]="false" /> No
+          </div>
+          <div class="text-end text-muted small mt-2">(Is the price negotiable? Yes/No)</div>
+          @if (post_IsNegotiable?.invalid && post_IsNegotiable?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_IsNegotiable?.hasError('required')){
+            <div>Is Negotiable is required. 🤔</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Is Negotiable!</div>
+        }
+      </div>
+    </div>
+
+    <div class="row pb-3">
+      <div class="col-md-4">
+        <div class="form-floating pb-3">
+          <input type="text" class="form-control" formControlName="ContactNumber" id="post_ContactNumber" placeholder=""
+            required>
+          <label for="post_ContactNumber" class="fw-medium text-dark">Contact Number</label>
+          <div class="text-end text-muted small">(Enter valid contact number, e.g., 03XXXXXXXXXX)</div>
+          @if (post_ContactNumber?.invalid && post_ContactNumber?.dirty) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_ContactNumber?.hasError('required')){
+            <div>Contact Number is required. 🤔</div>
+            }
+            @if (post_ContactNumber?.hasError('ContactNumber')){
+            <div>Invalid Contact Number format. ❗</div>
+            }
+            @if (post_ContactNumber?.hasError('pattern')){
+            <div>Contact Number should not contain letters or special characters. ❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Contact Number!</div>
+        }
+      </div>
+    </div>
+
+
+
+    <div class="row pb-3">
+      <div class="col-md-4">
+        <div class="form-floating">
+          <select class="form-select " formControlName="StatusId" id="post_Status">
+            <option [ngValue]="null">Select</option>
+            @for(status of statuses;track status.id?? $index){
+            @if( (status.name !== 'Featured' && status.name !== 'Rejected' && status.name !== 'Expired') ||
+            authService.isAdmin()) {
+            <option [ngValue]="status.id">{{status.name}}</option>
+            }
+            }
+          </select>
+          <label for="post_Status" class="fw-medium text-dark">Status</label>
+          <div class="text-end text-muted small">(Select status e.g., Active, Sold, Pending etc.)</div>
+          @if (post_Status?.invalid && post_Status?.dirty && post_Status?.touched) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_Status?.hasError('required')){
+            <div>Status is required. 🤔</div>
+            }
+            @if (post_Status?.hasError('StatusId')){
+            <div>Invalid status format. ❗</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Status!</div>
+        }
+      </div>
+      <div class="col-md-4">
+        <div class="form-floating">
+          <input type="date" class="form-control" id="post_starton" formControlName="StartsOn" required>
+          <label for="post_starton" class="fw-medium text-dark">Starts On</label>
+          <div class="text-end text-muted small">(Select the Ad starting date)</div>
+          @if (post_StartsOn?.invalid && post_StartsOn?.dirty && post_StartsOn?.touched) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_StartsOn?.hasError('requied')){
+            <div>Start Date is required. 🤔</div>
+            }
+            @if (post_StartsOn?.hasError('StartsOn')){
+            <div>Invalid End Date format. ❗</div>
+            }
+            @if (post_StartsOn?.hasError('pattern')){
+            <div>Start Date should be in this format YYYY-MM-DD. ❌</div>
+            }
+            @if (post_StartsOn?.errors?.['dateStartDateRangeValidity']){
+            <div>Start Date cannot be less than current date. ❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid Start Date!</div>
+        }
+
+      </div>
+      <div class="col-md-4">
+        <div class="form-floating">
+          <input type="date" class="form-control" formControlName="EndsOn" id="post_Endon" required>
+          <label for="post_Endon" class="fw-medium text-dark">Ends On</label>
+          <div class="text-end text-muted small">(Select the Ad ending date)</div>
+          @if (post_EndsOn?.invalid && post_EndsOn?.dirty && post_EndsOn?.touched) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (post_EndsOn?.hasError('requied')){
+            <div>End Date is required. 🤔</div>
+            }
+            @if (post_EndsOn?.hasError('EndsOn')){
+            <div>Invalid End Date format. ❗</div>
+            }
+            @if (post_EndsOn?.hasError('pattern')){
+            <div>End Date should be in this format YYYY-MM-DD. ❌</div>
+            }
+            @if (post_EndsOn?.errors?.['dateEndDateRangeValidity']){
+            <div>Ends Date cannot be Less than start date. ❌</div>
+            }
+          </div>
+          }
+        </div>
+
+        @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+        <div class="text-danger">Invalid End Date!</div>
+        }
+
+      </div>
+    </div>
+
+    <div class="form-floating pb-2">
+      <input type="file" (change)="onFileSelected($event)" class="form-control text-secondary" id="Image"
+        placeholder="Upload your Image" required>
+      <label for="Image" class="fw-medium text-dark">Image</label>
+      <div class="text-end text-muted small">(e.g., Upload Car Image.)</div>
+      @if (post_Images?.invalid && post_Images?.dirty) {
+      <div class="d-flex justify-content-end text-danger">
+        @if (post_Images?.hasError('required')) {
+        <div>image is required. 🤔</div>
+        }
+        @if (post_Images?.hasError('image')) {
+        <div>Invalid Image format. ❗</div>
+        }
+      </div>
+      }
+    </div>
+
+    @if(PostAdvertisementForm.errors?.['invalidadvertisementform']) {
+    <div class="text-danger">Invalid Image!</div>
+    }
+
+    <div class="modal-footer justify-content-start">
+      <button type="submit" class="btn w-100 rounded-pill border 5em">Post Advertisement</button>
+    </div>
+  </form>
+
+</div>

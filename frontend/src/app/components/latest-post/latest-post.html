@@ -1,0 +1,126 @@
+<div class="label container-fluid d-flex justify-content-center py-5 bg-light">
+  <div class="text-center">
+    <h2 class="fw-medium text-dark">Latest Cars on PakClassified</h2>
+    <p class="text-muted mb-0">Discover newly listed cars and find your perfect ride today.</p>
+  </div>
+</div>
+
+@if (Post != null && Post.length > 0) {
+<div class="container-fluid py-5 px-3">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    @for (item of Post; track $index) {
+    <div class="col">
+      <div class="post-card-wrapper position-relative h-100">
+        
+        <button 
+          [routerLink]="['/PakClassified/car/latestpost/advertisement/details', item.id]"
+          class="post-card-btn btn w-100 h-100 p-0 border-0 text-start">
+          
+          <div class="card h-100 shadow-sm border-0 overflow-hidden">
+            
+            <span class="status-badge position-absolute badge fw-normal">
+              {{item.status?.name}} • {{item.type?.name}}
+            </span>
+
+            <div class="post-image-container position-relative overflow-hidden">
+              @if ((item.images?.length ?? 0) > 0) {
+                <img 
+                  [src]="item.images![0].caption" 
+                  class="post-image w-100" 
+                  [alt]="item.title"
+                  loading="lazy">
+                <div class="image-overlay"></div>
+              } @else {
+                <div class="no-image-placeholder d-flex align-items-center justify-content-center">
+                  <svg width="100%" height="100%" viewBox="0 0 400 200" role="img" 
+                       aria-label="No car image" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="360" height="160" rx="12" fill="none" 
+                          stroke="#cbd5e1" stroke-width="3" stroke-dasharray="8 8" />
+                    <g transform="translate(0,8)">
+                      <path d="M90 120 H310 c10 0 20 10 20 20 v8 H70 v-18 c0-10 10-10 20-10 z" 
+                            fill="#e2e8f0" stroke="#94a3b8" stroke-width="3" />
+                      <circle cx="140" cy="148" r="14" fill="#cbd5e1" stroke="#94a3b8" stroke-width="3" />
+                      <circle cx="260" cy="148" r="14" fill="#cbd5e1" stroke="#94a3b8" stroke-width="3" />
+                    </g>
+                    <text x="200" y="50" text-anchor="middle" font-family="system-ui, sans-serif" 
+                          font-size="14" fill="#64748b">No car image</text>
+                  </svg>
+                </div>
+              }
+            </div>
+
+            <div class="card-body p-3">
+              
+              <h6 class="post-title fw-medium mb-3">
+                {{ item.title }}
+              </h6>
+
+              <div class="price-tag mb-3">
+                <span class="fw-medium fs-4 text-danger">
+                  {{ formatPakistaniCurrency(item.price) }}
+                </span>
+              </div>
+
+              <div class="details-grid mb-3">
+                
+                <div class="detail-item">
+                  <span class="detail-label">Condition</span>
+                  <span class="condition-badge fw-medium">{{ item.condition }}</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Manufacturer</span>
+                  <span class="detail-value fw-medium">{{ item.categoryName }}</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Posted</span>
+                  <span class="detail-value fw-medium">{{ item.createdDate | date: 'MMM d, y' }}</span>
+                </div>
+              </div>
+
+              <div class="location-tag">
+                <i class="fa-solid fa-location-dot text-danger me-2"></i>
+                <span>{{ item.cityArea.name }}</span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        @if (authService.isAdmin()) {
+        <button 
+          type="button" 
+          class="btn btn-danger btn-sm delete-btn position-absolute"
+          (click)="deleteAdvertisement(item.id)"
+          title="Delete Post">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" 
+               class="bi bi-trash" viewBox="0 0 16 16">
+            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+            <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+          </svg>
+        </button>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}
+@else {
+<div class="container-fluid py-5">
+  <div class="card shadow border-0 mx-auto text-center p-3" style="max-width: 650px; border-radius: 16px;">
+    <div class="card-body">
+      <h4 class="text-dark fw-medium mb-3">
+        🚫 No Advertisements Available
+      </h4>
+      <h6 class="text-secondary mb-3">
+        We couldn’t find any latest posts at the moment.
+      </h6>
+      <p class="text-muted mb-4">
+        Please check back soon — new advertisements are updated regularly on <span
+          class="fw-medium text-danger">PakClassified</span>.
+      </p>
+    </div>
+  </div>
+</div>
+}

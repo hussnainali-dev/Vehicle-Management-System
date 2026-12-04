@@ -1,0 +1,250 @@
+<main class="signup-page">
+    <div class="signup-shell">
+
+        <aside class="signup-aside">
+            <a class="aside-brand" routerLink="/">
+                <span class="aside-mark"><i class="fas fa-car"></i></span>
+                <span class="aside-name">Pak<span>Classified</span></span>
+            </a>
+
+            <div class="aside-body">
+                <h2>Your trusted marketplace in Pakistan</h2>
+                <p>Whether you’re buying your first car, selling an old one or exploring the market, we help you at every step.</p>
+
+                <ul class="aside-points">
+                    <li>
+                        <i class="fas fa-shield-alt"></i>
+                        <div><strong>Trust and transparency</strong><span>Every listing is authentic and reliable.</span></div>
+                    </li>
+                    <li>
+                        <i class="fas fa-user-check"></i>
+                        <div><strong>Built around you</strong><span>An easy, intuitive and hassle-free experience.</span></div>
+                    </li>
+                    <li>
+                        <i class="fas fa-lightbulb"></i>
+                        <div><strong>Always improving</strong><span>Tools that keep up with modern automotive needs.</span></div>
+                    </li>
+                    <li>
+                        <i class="fas fa-users"></i>
+                        <div><strong>A growing community</strong><span>Buyers, sellers and enthusiasts across Pakistan.</span></div>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="signup-panel">
+            <div class="panel-head">
+                <h1>Create your free account</h1>
+                <p>Find, compare and buy your dream car, fast and easy.</p>
+            </div>
+
+            <form [formGroup]="SignUpForm" (ngSubmit)="signupSubmit()" novalidate>
+
+                @if (SignUpForm.errors?.['invalidsignupform']) {
+                <div class="alert alert-danger d-flex align-items-center gap-2 py-2" role="alert">
+                    <i class="fas fa-circle-exclamation"></i>
+                    <span>We couldn’t create your account. Check your details and try again.</span>
+                </div>
+                }
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="name_signup" formControlName="name"
+                                placeholder="Name" autocomplete="name"
+                                [class.is-invalid]="isInvalid(name_signup)">
+                            <label for="name_signup">Name</label>
+                            <div class="invalid-feedback">
+                                @if (name_signup?.hasError('required')) {
+                                Enter your name.
+                                } @else if (name_signup?.hasError('maxlength')) {
+                                Name can have at most 25 characters.
+                                } @else {
+                                Use letters only, without numbers or special characters.
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="tel" class="form-control" id="contactnumber_signup"
+                                formControlName="contactNumber" placeholder="Contact number" autocomplete="tel"
+                                [class.is-invalid]="isInvalid(contactnumber_signup)">
+                            <label for="contactnumber_signup">Contact number</label>
+                            <div class="invalid-feedback">
+                                @if (contactnumber_signup?.hasError('required')) {
+                                Enter your contact number.
+                                } @else {
+                                Use a Pakistani mobile number, e.g. 03001234567.
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="email_signup" formControlName="email"
+                                placeholder="Email" autocomplete="email"
+                                [class.is-invalid]="isInvalid(email_signup)">
+                            <label for="email_signup">Email</label>
+                            <div class="invalid-feedback">
+                                @if (email_signup?.hasError('required')) {
+                                Enter your email address.
+                                } @else if (email_signup?.hasError('maxlength')) {
+                                Email can have at most 100 characters.
+                                } @else {
+                                Enter a valid email address.
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="input-group has-validation">
+                            <div class="form-floating">
+                                <input [type]="showPassword ? 'text' : 'password'" class="form-control"
+                                    id="password_signup" formControlName="password" placeholder="Password"
+                                    autocomplete="new-password" [class.is-invalid]="isInvalid(password_signup)">
+                                <label for="password_signup">Password</label>
+                            </div>
+                            <button type="button" class="btn eye-btn" (click)="togglePasswordVisibility()"
+                                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                                [attr.aria-pressed]="showPassword">
+                                <i [class]="showPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+                            </button>
+                            <div class="invalid-feedback">
+                                @if (password_signup?.hasError('required')) {
+                                Enter a password.
+                                } @else if (password_signup?.hasError('minlength')) {
+                                Password must have at least 8 characters.
+                                } @else {
+                                Use an uppercase letter, a lowercase letter, a number and a special character.
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <select class="form-select" id="roleid_signup" formControlName="roleId"
+                                [class.is-invalid]="isInvalid(roleid_signup)">
+                                <option [ngValue]="null">Select a role</option>
+                                @for (role of availableRoles; track role.id) {
+                                <option [ngValue]="role.id">{{ role.name }}</option>
+                                }
+                            </select>
+                            <label for="roleid_signup">Role</label>
+                            <div class="invalid-feedback">Select a role.</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="date" class="form-control" id="dateofbirth_signup"
+                                formControlName="dateOfBirth" placeholder="Date of birth" [max]="today"
+                                autocomplete="bday" [class.is-invalid]="isInvalid(dateofbirth_signup)">
+                            <label for="dateofbirth_signup">Date of birth</label>
+                            <div class="invalid-feedback">
+                                @if (dateofbirth_signup?.hasError('required')) {
+                                Enter your date of birth.
+                                } @else {
+                                Date of birth cannot be in the future.
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="securityquestion_signup"
+                                formControlName="securityQuestion" placeholder="Security question"
+                                autocomplete="off" [class.is-invalid]="isInvalid(securityquestion_signup)">
+                            <label for="securityquestion_signup">Security question</label>
+                            <div class="invalid-feedback">
+                                @if (securityquestion_signup?.hasError('required')) {
+                                Enter a security question.
+                                } @else if (securityquestion_signup?.hasError('maxlength')) {
+                                Security question can have at most 100 characters.
+                                } @else {
+                                Avoid special characters in the security question.
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="securityanswer_signup"
+                                formControlName="securityAnswer" placeholder="Security answer"
+                                autocomplete="off" [class.is-invalid]="isInvalid(securityanswer_signup)">
+                            <label for="securityanswer_signup">Security answer</label>
+                            <div class="invalid-feedback">
+                                @if (securityanswer_signup?.hasError('required')) {
+                                Enter a security answer.
+                                } @else if (securityanswer_signup?.hasError('maxlength')) {
+                                Security answer can have at most 100 characters.
+                                } @else {
+                                Avoid special characters in the security answer.
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="image_signup" class="form-label photo-label">Profile photo</label>
+                        <div class="photo-row">
+                            <span class="photo-preview" [class.has-image]="image_signup?.value">
+                                @if (image_signup?.value) {
+                                <img [src]="image_signup?.value" alt="Selected profile photo">
+                                } @else {
+                                <i class="fas fa-user"></i>
+                                }
+                            </span>
+                            <div class="photo-input">
+                                <input type="file" accept="image/*" class="form-control" id="image_signup"
+                                    (change)="onFileSelected($event)"
+                                    [class.is-invalid]="isInvalid(image_signup)">
+                                <div class="invalid-feedback">
+                                    @if (image_signup?.hasError('invalidImage')) {
+                                    Choose an image file.
+                                    } @else if (image_signup?.hasError('imageTooLarge')) {
+                                    Image must be 2 MB or smaller.
+                                    } @else {
+                                    Upload a profile photo.
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="terms" formControlName="terms"
+                                [class.is-invalid]="isInvalid(terms_signup)">
+                            <label class="form-check-label small" for="terms">
+                                I agree to the
+                                <a href="/terms" target="_blank" rel="noopener">Terms and Conditions</a>.
+                            </label>
+                            <div class="invalid-feedback">Accept the terms to create an account.</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn signup-btn w-100 mt-4">Create account</button>
+            </form>
+
+            <p class="login-line">
+                Already have an account?
+                <a [routerLink]="['/PakClassified/login/form']">Sign in</a>
+            </p>
+
+            <button type="button" class="btn home-btn" (click)="goHome()">
+                <i class="fas fa-arrow-left"></i>Back to home
+            </button>
+        </section>
+
+    </div>
+</main>

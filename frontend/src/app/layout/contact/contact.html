@@ -1,0 +1,115 @@
+<video loading="lazy" autoplay loop muted playsinline src="video/Contact.mp4" type="video/mp4" height="350px" class="object-fit-cover w-100"></video>
+
+<div class="label container-fluid d-flex justify-content-center py-3">
+  <h2 class="fw-medium">Contact For Any Query</h2>
+</div>
+
+<ul class="nav nav-justified px-4 gap-4 pt-5">
+  <li class="nav-item">
+    <div class="info rounded-2 d-flex align-items-center justify-content-center px-5 py-3 gap-3">
+      <div class="icon-box bg-white p-2">
+        <i class="fa-solid fa-location-dot text-secondary fs-5"></i>
+      </div>
+      <h6 class="m-0 fw-medium">Gulberg III, Lahore</h6>
+    </div>
+  </li>
+  <li class="nav-item">
+    <div class="info rounded-2 d-flex align-items-center justify-content-center px-5 py-3 gap-3">
+      <div class="icon-box bg-white p-2">
+        <i class="fa-solid fa-envelope-open-text text-secondary fs-5"></i>
+      </div>
+      <h6 class="m-0 fw-medium">evs&#64;gmail.com</h6>
+    </div>
+  </li>
+  <li class="nav-item">
+    <div class="info rounded-2 d-flex align-items-center justify-content-center px-5 py-3 gap-3">
+      <div class="icon-box bg-white p-2">
+        <i class="fa-solid fa-square-phone text-secondary fs-5"></i>
+      </div>
+      <h6 class="m-0 fw-medium">0308-1500488</h6>
+    </div>
+  </li>
+</ul>
+
+<ul class="nav nav-justified pt-5 pb-4 contact-wrapper">
+  <li class="nav-item p-2">
+    <iframe id="map"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.163521088669!2d74.334571574507!3d31.4921888485358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919043fb52276b5%3A0x2682e1fa63fcd065!2sEVS%20Training%20Institute%20Lahore!5e0!3m2!1sen!2s!4v1754938174021!5m2!1sen!2s"
+      width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </li>
+  <li class="nav-item justify-content-start p-2 text-black">
+    <p class="text-start">For any inquiries, assistance or feedback, please fill out our contact form below.
+      Our team is committed to responding promptly to ensure your experience with PakClassified is exceptional.</p>
+
+    <form [formGroup]="contactform" (ngSubmit)="sendmessage()" novalidate>
+      <div class="form-floating pb-3">
+        <input type="text" class="form-control" formControlName="ContactName" id="Name" placeholder="Name" required>
+        <label for="Name" class="text-dark fw-normal">Name</label>
+        @if (ContactName?.invalid && (ContactName?.dirty || ContactName?.touched)) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (ContactName?.hasError('required')) {
+              <div>Name is required.</div>
+            } @else if (ContactName?.hasError('maxlength')) {
+              <div>Maximum length allowed 60 characters.</div>
+            } @else if (ContactName?.hasError('pattern')) {
+              <div>Name should not contain numbers or special characters.</div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-floating pb-3">
+        <input type="email" class="form-control" formControlName="ContactEmail" id="Email" placeholder="Email" required>
+        <label for="Email" class="text-dark fw-normal">Email</label>
+        @if (ContactEmail?.invalid && (ContactEmail?.dirty || ContactEmail?.touched)) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (ContactEmail?.hasError('required')) {
+              <div>Email is required.</div>
+            } @else if (ContactEmail?.hasError('maxlength')) {
+              <div>Maximum length allowed 50 characters.</div>
+            } @else if (ContactEmail?.hasError('email') || ContactEmail?.hasError('pattern')) {
+              <div>Email should be in proper format.</div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-floating pb-3">
+        <input type="text" class="form-control" formControlName="ContactSubject" id="Subject" placeholder="Subject" required>
+        <label for="Subject" class="text-dark fw-normal">Subject</label>
+        @if (ContactSubject?.invalid && (ContactSubject?.dirty || ContactSubject?.touched)) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (ContactSubject?.hasError('required')) {
+              <div>Subject is required.</div>
+            } @else if (ContactSubject?.hasError('maxlength')) {
+              <div>Maximum length allowed 100 characters.</div>
+            } @else if (ContactSubject?.hasError('pattern')) {
+              <div>Subject should be in proper format.</div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-floating pb-3">
+        <textarea class="form-control message-box" formControlName="ContactDescription" id="Leave_messagehere" placeholder="Description" required></textarea>
+        <label for="Leave_messagehere" class="text-dark fw-normal">Description</label>
+        @if (ContactDescription?.invalid && (ContactDescription?.dirty || ContactDescription?.touched)) {
+          <div class="d-flex justify-content-end text-danger">
+            @if (ContactDescription?.hasError('required')) {
+              <div>Description is required.</div>
+            } @else if (ContactDescription?.hasError('maxlength')) {
+              <div>Maximum length allowed 800 characters.</div>
+            } @else if (ContactDescription?.hasError('pattern')) {
+              <div>Description contains unsupported special characters.</div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="justify-content-start">
+        <button type="submit" class="btn fw-medium border w-100 rounded-5">Send Message</button>
+      </div>
+    </form>
+  </li>
+</ul>
